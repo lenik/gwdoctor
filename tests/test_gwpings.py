@@ -145,16 +145,46 @@ class FilterAndSampleTests(unittest.TestCase):
 class OutputFormatTests(unittest.TestCase):
     def test_tsv_and_json(self) -> None:
         results = [
-            ProbeResult("https://a", 12.5, 0.0, doc="甲"),
-            ProbeResult("https://b", None, 100.0),
+            ProbeResult(
+                "https://a",
+                12.5,
+                0.0,
+                doc="甲",
+                list_name="gwf",
+                status="good",
+                weight=100,
+                political=15,
+                inappropriative=15,
+            ),
+            ProbeResult(
+                "https://b",
+                None,
+                100.0,
+                list_name="gwf",
+                status="error",
+                weight=100,
+                political=20,
+                inappropriative=20,
+            ),
         ]
         tsv = format_tsv(results)
-        self.assertIn("url\tlatency\tloss\tdoc", tsv)
-        self.assertIn("https://a\t12.500\t0.000\t甲", tsv)
+        self.assertIn(
+            "list\tweight\tpolitical\tinappropriate\turl\tstatus\tlatency\tloss\tdoc",
+            tsv,
+        )
+        self.assertIn(
+            "gwf\t100\t15\t15\thttps://a\tgood\t12.500\t0.000\t甲",
+            tsv,
+        )
         payload = json.loads(format_json(results))
         self.assertEqual(payload[0]["url"], "https://a")
         self.assertEqual(payload[0]["latency"], 12.5)
         self.assertEqual(payload[0]["doc"], "甲")
+        self.assertEqual(payload[0]["list"], "gwf")
+        self.assertEqual(payload[0]["status"], "good")
+        self.assertEqual(payload[0]["weight"], 100)
+        self.assertEqual(payload[0]["political"], 15)
+        self.assertEqual(payload[0]["inappropriate"], 15)
         self.assertEqual(payload[1]["latency"], None)
         self.assertEqual(payload[1]["loss"], 100.0)
 
@@ -163,6 +193,14 @@ class OutputFormatTests(unittest.TestCase):
         self.assertEqual(t.political, 30)
         self.assertEqual(t.inappropriative, 5)
         self.assertEqual(t.doc, "油管")
+        self.assertEqual(t.list_name, "-")
+
+
+class ListNameTests(unittest.TestCase):
+    def test_list_file_stem(self) -> None:
+        path = Path(__file__).resolve().parents[1] / "data" / "gwpings" / "gwf.lst"
+        targets = load_list_file(path)
+        self.assertTrue(all(t.list_name == "gwf" for t in targets))
 
 
 if __name__ == "__main__":

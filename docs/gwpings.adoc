@@ -22,7 +22,8 @@ sensitivity indexes, then randomly selects weighted targets and probes them
 with ICMP ping (default) or HTTP GET.
 
 By default an ncurses TUI is shown with sliders for political / inappropriative
-filters, minimum weight, task count, and parallel jobs. Use *-t* to select the
+filters, plus task count and parallel jobs. Entry *-w/--weight* only affects
+weighted random selection priority (not a filter). Use *-t* to select the
 TUI explicitly, *-g* for a wxWidgets GUI, or *-c* for non-interactive stdout.
 
 List files are auto-loaded from:
@@ -74,7 +75,8 @@ List files are auto-loaded from:
   *-t* and *-g*.
 
 *--json*::
-  With *-c*, write JSON instead of TSV. Fields: *url*, *latency*, *loss*, *doc*.
+  With *-c*, write JSON instead of TSV. Fields: *list*, *weight*, *political*,
+  *inappropriate*, *url*, *status*, *latency*, *loss*, *doc*.
 
 *-h, --help*::
   Print a usage summary and exit successfully.
