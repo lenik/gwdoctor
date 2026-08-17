@@ -1,3 +1,18 @@
+gwdoctor (1.0.0) unstable; urgency=medium
+
+  * Expand the gwpings result table (TUI and GUI) to:
+    List | Weight | Political | Inappropriate | URL | status | latency | loss | doc.
+  * Show list basename (without extension), entry weight/political/inappropriate,
+    and live per-row status while probes run (resolve, connecting, send GET,
+    recv resp, good/error; ICMP: resolve, ping, …).
+  * Right-align latency/loss; show pending values as "-" and loss with a "%"
+    suffix; keep TUI columns fixed-width aligned.
+  * Instrument HTTP probes via http.client with stage callbacks; extend TSV/JSON
+    output with list, weight, political, inappropriate, and status fields.
+  * Refresh gettext catalogs; complete zh_CN/zh_TW for the new UI strings.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Mon, 17 Aug 2026 16:10:00 +0800
+
 gwdoctor (0.0.3) unstable; urgency=medium
 
   * Add UI mode switches: -t/--tui (ncurses), -g/--gui (wxWidgets),
@@ -6,7 +21,7 @@ gwdoctor (0.0.3) unstable; urgency=medium
   * Implement a wxWidgets GUI with the same filters/sliders, ICMP/HTTP mode,
     live probe progress, and cancel support (Recommends: python3-wxgtk4.0).
 
- -- Lenik <gwdoctor@bodz.net>  Mon, 17 Aug 2026 14:49:00 +0800
+ -- Lenik (谢继雷) <lenik@bodz.net>  Mon, 17 Aug 2026 14:49:00 +0800
 
 gwdoctor (0.0.2) unstable; urgency=medium
 
@@ -26,7 +41,7 @@ gwdoctor (0.0.2) unstable; urgency=medium
   * Update Debian metadata for gwdoctor (Architecture: all), man page,
     bash completion, and README / README-zh.
 
- -- Lenik <gwdoctor@bodz.net>  Mon, 17 Aug 2026 14:25:00 +0800
+ -- Lenik (谢继雷) <lenik@bodz.net>  Mon, 17 Aug 2026 14:25:00 +0800
 
 gwdoctor (0.0.1) unstable; urgency=medium
 
