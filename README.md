@@ -25,7 +25,7 @@ Key options:
 | `-i/--inappropriative-index` | 30 | keep targets with inappropriative **<** N |
 | `-n/--num-task` | 20 | max probes |
 | `-j/--jobs` | 10 | max parallel probes |
-| `-w/--timeout` | 100 | seconds per ICMP/GET probe |
+| `-w/--timeout` | 5 | seconds per ICMP/GET probe |
 | `-g/--http-get` | off | HTTP GET instead of ICMP |
 | `-c/--stdout` | off | TSV to stdout (add `--json` for JSON) |
 

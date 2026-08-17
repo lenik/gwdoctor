@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gwdoctor\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-17 14:12+0800\n"
+"POT-Creation-Date: 2026-08-17 14:29+0800\n"
 "PO-Revision-Date: 2026-08-17 14:12+0800\n"
 "Last-Translator: Lenik <gwdoctor@bodz.net>\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -11,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/gwpings.py:95
+#: src/gwpings.py:97
 msgid ""
 "Usage: gwpings [OPTION]...\n"
 "Probe network reachability of sites (ICMP or HTTP GET) to assess\n"
@@ -20,119 +20,137 @@ msgstr ""
 "用法：gwpings [选项]...\n"
 "探测站点可达性（ICMP 或 HTTP GET），用于评估当前网络连通 / 过滤状况。\n"
 
-#: src/gwpings.py:104
+#: src/gwpings.py:106
 msgid "include targets with political < NUM"
 msgstr "仅包含政治敏感度 < NUM 的目标"
 
-#: src/gwpings.py:110
+#: src/gwpings.py:112
 msgid "include targets with inappropriative < NUM"
 msgstr "仅包含不适宜敏感度 < NUM 的目标"
 
-#: src/gwpings.py:114
+#: src/gwpings.py:116
 msgid "add a list line (attrs + URL)\n"
 msgstr "添加一条列表行（属性 + URL）\n"
 
-#: src/gwpings.py:116
+#: src/gwpings.py:118
 msgid "add a list file; optional leading [attrs]\n"
 msgstr "添加列表文件；可选前置 [属性]\n"
 
-#: src/gwpings.py:118
+#: src/gwpings.py:120
 msgid "use HTTP GET instead of ICMP ping\n"
 msgstr "使用 HTTP GET 代替 ICMP ping\n"
 
-#: src/gwpings.py:120
+#: src/gwpings.py:122
 msgid "HTTP User-Agent (default Windows Edge)\n"
 msgstr "HTTP User-Agent（默认 Windows Edge）\n"
 
-#: src/gwpings.py:122
+#: src/gwpings.py:124
 msgid "max targets to probe"
 msgstr "最大探测目标数"
 
-#: src/gwpings.py:124
+#: src/gwpings.py:126
 msgid "max parallel probes"
 msgstr "最大并行探测数"
 
-#: src/gwpings.py:126
+#: src/gwpings.py:128
 msgid "per-probe timeout seconds"
 msgstr "每次探测超时秒数"
 
-#: src/gwpings.py:128
+#: src/gwpings.py:130
 msgid "suppress TUI; print results to stdout\n"
 msgstr "禁用 TUI，将结果输出到标准输出\n"
 
-#: src/gwpings.py:130
+#: src/gwpings.py:132
 msgid "with -c, print JSON instead of TSV\n"
 msgstr "配合 -c，以 JSON 代替 TSV 输出\n"
 
-#: src/gwpings.py:132
+#: src/gwpings.py:134
 msgid "display this help and exit\n"
 msgstr "显示此帮助并退出\n"
 
-#: src/gwpings.py:134
+#: src/gwpings.py:136
 msgid "output version information and exit\n"
 msgstr "输出版本信息并退出\n"
 
-#: src/gwpings.py:136
+#: src/gwpings.py:138
 #, python-brace-format
 msgid "Report bugs to: <{email}>\n"
 msgstr "报告问题至：<{email}>\n"
 
-#: src/gwpings.py:141
+#: src/gwpings.py:143
 #, python-brace-format
 msgid "Copyright (C) {year} {author}\n"
 msgstr "版权所有 (C) {year} {author}\n"
 
-#: src/gwpings.py:142
+#: src/gwpings.py:144
 msgid ""
 "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 msgstr ""
 "许可证 AGPL-3.0-or-later：<https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
-#: src/gwpings.py:143
+#: src/gwpings.py:145
 msgid "This is free software: you are free to change and redistribute it.\n"
 msgstr "这是自由软件：你可以自由修改并重新分发。\n"
 
-#: src/gwpings.py:144
+#: src/gwpings.py:146
 msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "本项目反对 AI 剥削与 AI 霸权。\n"
 
-#: src/gwpings.py:147
+#: src/gwpings.py:149
 msgid ""
 "This project rejects mindless MIT-style licensing and politically naive BSD-"
 "style licensing.\n"
 msgstr "本项目反对无脑 MIT 式许可证和政治愚蠢 BSD 式许可证。\n"
 
-#: src/gwpings.py:151
+#: src/gwpings.py:153
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "在法律允许范围内，不提供任何担保。\n"
 
-#: src/gwpings.py:571
+#: src/gwpings.py:601
 msgid "Ready. Press Enter/r to run, q to quit."
 msgstr "就绪。按 Enter/r 开始探测，q 退出。"
 
-#: src/gwpings.py:641
+#: src/gwpings.py:667
 #, python-brace-format
 msgid "catalog={cat} eligible={elig}"
 msgstr "目录={cat} 符合条件={elig}"
 
-#: src/gwpings.py:669
+#: src/gwpings.py:698
 msgid "Results (doc / url / latency_ms / loss%)"
 msgstr "结果（描述 / url / 延迟_ms / 丢包%）"
 
-#: src/gwpings.py:685
+#: src/gwpings.py:717
+msgid "Probing... q cancel"
+msgstr "探测中... q 取消"
+
+#: src/gwpings.py:719
 msgid "Tab focus  Left/Right -/+1  [/] -/+10  Enter/r run  q quit"
 msgstr "Tab 切换焦点  左/右 -/+1  [/] -/+10  Enter/r 运行  q 退出"
 
-#: src/gwpings.py:710
+#: src/gwpings.py:745
+msgid "Cancelling..."
+msgstr "正在取消..."
+
+#: src/gwpings.py:767
 msgid "No eligible targets."
 msgstr "没有符合条件的目标。"
 
-#: src/gwpings.py:713
+#: src/gwpings.py:774
 #, python-brace-format
 msgid "Probing {n} targets..."
 msgstr "正在探测 {n} 个目标..."
 
-#: src/gwpings.py:723
+#: src/gwpings.py:779
+#, python-brace-format
+msgid "Probing {done}/{total}..."
+msgstr "探测中 {done}/{total}..."
+
+#: src/gwpings.py:816
+#, python-brace-format
+msgid "Cancelled: {n} results."
+msgstr "已取消：{n} 条结果。"
+
+#: src/gwpings.py:818
 #, python-brace-format
 msgid "Done: {n} results."
 msgstr "完成：{n} 条结果。"

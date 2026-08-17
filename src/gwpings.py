@@ -14,6 +14,7 @@ import os
 import random
 import re
 import shlex
+import socket
 import statistics
 import subprocess
 import sys
@@ -46,7 +47,8 @@ DEFAULT_INAPPROPRIATIVE = 30
 DEFAULT_NUM_TASK = 20
 DEFAULT_JOBS = 10
 DEFAULT_WEIGHT = 100
-DEFAULT_TIMEOUT = 100
+DEFAULT_TIMEOUT = 5
+DEFAULT_ICMP_COUNT = 3
 DEFAULT_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -410,16 +412,17 @@ def weighted_sample(targets: Sequence[Target], k: int, rng: random.Random | None
     return chosen
 
 
-def _icmp_probe(host: str, timeout: float, count: int = 4) -> ProbeResult:
-    # ping -c N -W timeout_sec (Linux); timeout applies per-wait
-    wait = max(1, int(timeout))
+def _icmp_probe(host: str, timeout: float, count: int = DEFAULT_ICMP_COUNT) -> ProbeResult:
+    # timeout is the overall budget for this probe; split across packets.
+    count = max(1, count)
+    wait = max(1, int(max(timeout / count, 1)))
     cmd = ["ping", "-n", "-c", str(count), "-W", str(wait), host]
     try:
         proc = subprocess.run(
             cmd,
             capture_output=True,
             text=True,
-            timeout=timeout * count + 5,
+            timeout=max(timeout, 1.0) + 2.0,
             check=False,
         )
     except (OSError, subprocess.TimeoutExpired):
@@ -444,8 +447,6 @@ def _icmp_probe(host: str, timeout: float, count: int = 4) -> ProbeResult:
         if times:
             latency = statistics.mean(times)
 
-    if latency is None and loss < 100.0:
-        latency = None
     return ProbeResult(url=host, latency_ms=latency, loss_pct=loss)
 
 
@@ -459,7 +460,8 @@ def _http_probe(url: str, timeout: float, user_agent: str) -> ProbeResult:
     started = time.perf_counter()
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            resp.read(1)
+            # Drain a little so we measure more than TLS handshake alone.
+            resp.read(1024)
         elapsed_ms = (time.perf_counter() - started) * 1000.0
         return ProbeResult(url=target, latency_ms=elapsed_ms, loss_pct=0.0)
     except Exception:
@@ -474,10 +476,16 @@ def probe_target(
     timeout: float,
     user_agent: str,
 ) -> ProbeResult:
-    if http_get:
-        result = _http_probe(target.url, timeout, user_agent)
-    else:
-        result = _icmp_probe(target.host, timeout)
+    # Bound DNS / connect stalls that ignore urllib/ping waits.
+    old_to = socket.getdefaulttimeout()
+    socket.setdefaulttimeout(max(timeout, 1.0))
+    try:
+        if http_get:
+            result = _http_probe(target.url, timeout, user_agent)
+        else:
+            result = _icmp_probe(target.host, timeout)
+    finally:
+        socket.setdefaulttimeout(old_to)
     return ProbeResult(
         url=target.url,
         latency_ms=result.latency_ms,
@@ -494,12 +502,15 @@ def run_probes(
     user_agent: str,
     jobs: int,
     on_result=None,
+    should_cancel=None,
 ) -> list[ProbeResult]:
     results: list[ProbeResult] = []
     if not targets:
         return results
-    workers = max(1, jobs)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+    workers = max(1, min(jobs, len(targets)))
+    order = {t.url: i for i, t in enumerate(targets)}
+    pool = concurrent.futures.ThreadPoolExecutor(max_workers=workers)
+    try:
         futs = {
             pool.submit(
                 probe_target,
@@ -510,13 +521,32 @@ def run_probes(
             ): t
             for t in targets
         }
-        for fut in concurrent.futures.as_completed(futs):
-            res = fut.result()
-            results.append(res)
-            if on_result is not None:
-                on_result(res)
-    # stable-ish order: by original selection order
-    order = {t.url: i for i, t in enumerate(targets)}
+        pending = set(futs)
+        while pending:
+            if should_cancel is not None and should_cancel():
+                for fut in pending:
+                    fut.cancel()
+                break
+            done, pending = concurrent.futures.wait(
+                pending,
+                timeout=0.2,
+                return_when=concurrent.futures.FIRST_COMPLETED,
+            )
+            for fut in done:
+                if fut.cancelled():
+                    continue
+                try:
+                    res = fut.result()
+                except Exception:
+                    t = futs[fut]
+                    res = ProbeResult(url=t.url, latency_ms=None, loss_pct=100.0, doc=t.doc)
+                results.append(res)
+                if on_result is not None:
+                    on_result(res)
+    finally:
+        # Don't block TUI shutdown on stuck workers; they die with process.
+        pool.shutdown(wait=False, cancel_futures=True)
+
     results.sort(key=lambda r: order.get(r.url, 10**9))
     return results
 
@@ -622,76 +652,102 @@ def _draw_bar(win, y: int, x: int, width: int, value: int, vmax: int, selected: 
 
 
 def run_tui(state: TuiState) -> int:
+    def draw(stdscr) -> None:
+        stdscr.erase()
+        h, w = stdscr.getmaxyx()
+        title = "gwpings"
+        try:
+            stdscr.addstr(0, 0, title[: w - 1], curses.A_BOLD)
+            mode = "HTTP GET" if state.http_get else "ICMP"
+            stdscr.addstr(0, max(0, w - len(mode) - 1), mode)
+        except curses.error:
+            pass
+
+        eligible = state.eligible()
+        info = _("catalog={cat} eligible={elig}").format(
+            cat=len(state.catalog), elig=len(eligible)
+        )
+        try:
+            stdscr.addstr(1, 0, info[: w - 1])
+        except curses.error:
+            pass
+
+        row = 3
+        bar_width = max(10, min(40, w - 28))
+        for idx, (name, value, lo, hi) in enumerate(state.sliders):
+            selected = idx == state.focus and not state.running
+            label = f"{name}: {value}"
+            try:
+                stdscr.addstr(row, 0, label[:20], curses.A_BOLD if selected else curses.A_NORMAL)
+            except curses.error:
+                pass
+            vmax = 100 if hi == 100 else max(value, 100)
+            _draw_bar(stdscr, row, 22, bar_width, value, vmax, selected)
+            row += 1
+
+        row += 1
+        try:
+            stdscr.addstr(row, 0, state.status[: w - 1])
+        except curses.error:
+            pass
+        row += 2
+        try:
+            stdscr.addstr(
+                row,
+                0,
+                _("Results (doc / url / latency_ms / loss%)")[: w - 1],
+                curses.A_UNDERLINE,
+            )
+        except curses.error:
+            pass
+        row += 1
+        for res in state.results[-(max(1, h - row - 2)) :]:
+            lat = "-" if res.latency_ms is None else f"{res.latency_ms:.1f}"
+            label = res.doc or res.url
+            line = f"{label}  {res.url}  {lat}  {res.loss_pct:.1f}%"
+            try:
+                stdscr.addstr(row, 0, line[: w - 1])
+            except curses.error:
+                pass
+            row += 1
+            if row >= h - 1:
+                break
+
+        if state.running:
+            help_line = _("Probing... q cancel")
+        else:
+            help_line = _("Tab focus  Left/Right -/+1  [/] -/+10  Enter/r run  q quit")
+        try:
+            stdscr.addstr(h - 1, 0, help_line[: w - 1], curses.A_DIM)
+        except curses.error:
+            pass
+        stdscr.refresh()
+
     def _main(stdscr) -> None:
         curses.curs_set(0)
         stdscr.nodelay(False)
         stdscr.keypad(True)
+        cancel = {"flag": False}
+
         while True:
-            stdscr.erase()
-            h, w = stdscr.getmaxyx()
-            title = "gwpings"
-            try:
-                stdscr.addstr(0, 0, title[: w - 1], curses.A_BOLD)
-                mode = "HTTP GET" if state.http_get else "ICMP"
-                stdscr.addstr(0, max(0, w - len(mode) - 1), mode)
-            except curses.error:
-                pass
-
-            eligible = state.eligible()
-            info = _("catalog={cat} eligible={elig}").format(
-                cat=len(state.catalog), elig=len(eligible)
-            )
-            try:
-                stdscr.addstr(1, 0, info[: w - 1])
-            except curses.error:
-                pass
-
-            row = 3
-            bar_width = max(10, min(40, w - 28))
-            for idx, (name, value, lo, hi) in enumerate(state.sliders):
-                selected = idx == state.focus
-                label = f"{name}: {value}"
-                try:
-                    stdscr.addstr(row, 0, label[:20], curses.A_BOLD if selected else curses.A_NORMAL)
-                except curses.error:
-                    pass
-                vmax = 100 if hi == 100 else max(value, 100)
-                _draw_bar(stdscr, row, 22, bar_width, value, vmax, selected)
-                row += 1
-
-            row += 1
-            try:
-                stdscr.addstr(row, 0, state.status[: w - 1])
-            except curses.error:
-                pass
-            row += 2
-            try:
-                stdscr.addstr(row, 0, _("Results (doc / url / latency_ms / loss%)")[: w - 1], curses.A_UNDERLINE)
-            except curses.error:
-                pass
-            row += 1
-            for res in state.results[-(max(1, h - row - 2)) :]:
-                lat = "-" if res.latency_ms is None else f"{res.latency_ms:.1f}"
-                label = res.doc or res.url
-                line = f"{label}  {res.url}  {lat}  {res.loss_pct:.1f}%"
-                try:
-                    stdscr.addstr(row, 0, line[: w - 1])
-                except curses.error:
-                    pass
-                row += 1
-                if row >= h - 1:
-                    break
-
-            help_line = _("Tab focus  Left/Right -/+1  [/] -/+10  Enter/r run  q quit")
-            try:
-                stdscr.addstr(h - 1, 0, help_line[: w - 1], curses.A_DIM)
-            except curses.error:
-                pass
-            stdscr.refresh()
+            draw(stdscr)
+            if state.running:
+                stdscr.timeout(200)
+            else:
+                stdscr.timeout(-1)
 
             ch = stdscr.getch()
+            if ch == curses.ERR:
+                continue
             if ch in (ord("q"), ord("Q")):
+                if state.running:
+                    cancel["flag"] = True
+                    state.status = _("Cancelling...")
+                    draw(stdscr)
+                    continue
                 break
+            if state.running:
+                continue
             if ch in (9,):  # Tab
                 state.focus = (state.focus + 1) % len(state.sliders)
             elif ch in (curses.KEY_BTAB,):
@@ -705,22 +761,61 @@ def run_tui(state: TuiState) -> int:
             elif ch == ord("]"):
                 state.adjust(+10)
             elif ch in (10, 13, ord("r"), ord("R")):
+                eligible = state.eligible()
                 picks = weighted_sample(eligible, state.num_task)
                 if not picks:
                     state.status = _("No eligible targets.")
                     state.results = []
                     continue
-                state.status = _("Probing {n} targets...").format(n=len(picks))
+                cancel["flag"] = False
+                state.running = True
                 state.results = []
-                stdscr.refresh()
-                state.results = run_probes(
+                total = len(picks)
+                state.status = _("Probing {n} targets...").format(n=total)
+                draw(stdscr)
+
+                def on_result(res: ProbeResult) -> None:
+                    state.results.append(res)
+                    state.status = _("Probing {done}/{total}...").format(
+                        done=len(state.results), total=total
+                    )
+
+                # Drive probes from a worker so the UI can poll cancel + redraw.
+                # Results arrive via on_result; we still block here but wake
+                # every 0.2s inside run_probes for cancel checks — so also
+                # pump getch in a side fashion by running probes on main with
+                # should_cancel that peeks keyboard.
+                def should_cancel() -> bool:
+                    stdscr.timeout(0)
+                    while True:
+                        k = stdscr.getch()
+                        if k == curses.ERR:
+                            break
+                        if k in (ord("q"), ord("Q")):
+                            cancel["flag"] = True
+                    stdscr.timeout(200)
+                    if cancel["flag"]:
+                        return True
+                    draw(stdscr)
+                    return False
+
+                state.results = []
+                got = run_probes(
                     picks,
                     http_get=state.http_get,
                     timeout=state.timeout,
                     user_agent=state.user_agent,
                     jobs=state.jobs,
+                    on_result=on_result,
+                    should_cancel=should_cancel,
                 )
-                state.status = _("Done: {n} results.").format(n=len(state.results))
+                # on_result already appended; replace with ordered final list
+                state.results = got
+                state.running = False
+                if cancel["flag"]:
+                    state.status = _("Cancelled: {n} results.").format(n=len(state.results))
+                else:
+                    state.status = _("Done: {n} results.").format(n=len(state.results))
 
     curses.wrapper(_main)
     return 0

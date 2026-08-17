@@ -60,7 +60,8 @@ List files are auto-loaded from:
   Maximum parallel probes (default 10).
 
 *-w, --timeout* _NUM_::
-  Per-probe timeout in seconds for ICMP/GET (default 100).
+  Per-probe timeout in seconds for ICMP/GET (default 5).
+  Caps the whole probe (ICMP packet waits are split within this budget).
 
 *-c, --stdout*::
   Suppress TUI; write results to standard output (TSV by default).

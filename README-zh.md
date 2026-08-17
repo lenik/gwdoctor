@@ -24,7 +24,7 @@ LANGUAGE=zh_CN gwpings -h
 | `-i/--inappropriative-index` | 30 | 仅保留 inappropriative **<** N |
 | `-n/--num-task` | 20 | 最大探测数 |
 | `-j/--jobs` | 10 | 最大并发 |
-| `-w/--timeout` | 100 | 每次 ICMP/GET 超时（秒） |
+| `-w/--timeout` | 5 | 每次 ICMP/GET 超时（秒） |
 | `-g/--http-get` | 关 | 用 HTTP GET 代替 ICMP |
 | `-c/--stdout` | 关 | 输出 TSV（加 `--json` 则 JSON） |
 

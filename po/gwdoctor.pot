@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-17 14:12+0800\n"
+"POT-Creation-Date: 2026-08-17 14:29+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,125 +17,143 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/gwpings.py:95
+#: src/gwpings.py:97
 msgid ""
 "Usage: gwpings [OPTION]...\n"
 "Probe network reachability of sites (ICMP or HTTP GET) to assess\n"
 "current connectivity / filtering conditions.\n"
 msgstr ""
 
-#: src/gwpings.py:104
+#: src/gwpings.py:106
 msgid "include targets with political < NUM"
 msgstr ""
 
-#: src/gwpings.py:110
+#: src/gwpings.py:112
 msgid "include targets with inappropriative < NUM"
 msgstr ""
 
-#: src/gwpings.py:114
+#: src/gwpings.py:116
 msgid "add a list line (attrs + URL)\n"
 msgstr ""
 
-#: src/gwpings.py:116
+#: src/gwpings.py:118
 msgid "add a list file; optional leading [attrs]\n"
 msgstr ""
 
-#: src/gwpings.py:118
+#: src/gwpings.py:120
 msgid "use HTTP GET instead of ICMP ping\n"
 msgstr ""
 
-#: src/gwpings.py:120
+#: src/gwpings.py:122
 msgid "HTTP User-Agent (default Windows Edge)\n"
 msgstr ""
 
-#: src/gwpings.py:122
+#: src/gwpings.py:124
 msgid "max targets to probe"
 msgstr ""
 
-#: src/gwpings.py:124
+#: src/gwpings.py:126
 msgid "max parallel probes"
 msgstr ""
 
-#: src/gwpings.py:126
+#: src/gwpings.py:128
 msgid "per-probe timeout seconds"
 msgstr ""
 
-#: src/gwpings.py:128
+#: src/gwpings.py:130
 msgid "suppress TUI; print results to stdout\n"
 msgstr ""
 
-#: src/gwpings.py:130
+#: src/gwpings.py:132
 msgid "with -c, print JSON instead of TSV\n"
 msgstr ""
 
-#: src/gwpings.py:132
+#: src/gwpings.py:134
 msgid "display this help and exit\n"
 msgstr ""
 
-#: src/gwpings.py:134
+#: src/gwpings.py:136
 msgid "output version information and exit\n"
 msgstr ""
 
-#: src/gwpings.py:136
+#: src/gwpings.py:138
 #, python-brace-format
 msgid "Report bugs to: <{email}>\n"
 msgstr ""
 
-#: src/gwpings.py:141
+#: src/gwpings.py:143
 #, python-brace-format
 msgid "Copyright (C) {year} {author}\n"
 msgstr ""
 
-#: src/gwpings.py:142
+#: src/gwpings.py:144
 msgid ""
 "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 msgstr ""
 
-#: src/gwpings.py:143
+#: src/gwpings.py:145
 msgid "This is free software: you are free to change and redistribute it.\n"
 msgstr ""
 
-#: src/gwpings.py:144
+#: src/gwpings.py:146
 msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr ""
 
-#: src/gwpings.py:147
+#: src/gwpings.py:149
 msgid ""
 "This project rejects mindless MIT-style licensing and politically naive BSD-"
 "style licensing.\n"
 msgstr ""
 
-#: src/gwpings.py:151
+#: src/gwpings.py:153
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr ""
 
-#: src/gwpings.py:571
+#: src/gwpings.py:601
 msgid "Ready. Press Enter/r to run, q to quit."
 msgstr ""
 
-#: src/gwpings.py:641
+#: src/gwpings.py:667
 #, python-brace-format
 msgid "catalog={cat} eligible={elig}"
 msgstr ""
 
-#: src/gwpings.py:669
+#: src/gwpings.py:698
 msgid "Results (doc / url / latency_ms / loss%)"
 msgstr ""
 
-#: src/gwpings.py:685
+#: src/gwpings.py:717
+msgid "Probing... q cancel"
+msgstr ""
+
+#: src/gwpings.py:719
 msgid "Tab focus  Left/Right -/+1  [/] -/+10  Enter/r run  q quit"
 msgstr ""
 
-#: src/gwpings.py:710
+#: src/gwpings.py:745
+msgid "Cancelling..."
+msgstr ""
+
+#: src/gwpings.py:767
 msgid "No eligible targets."
 msgstr ""
 
-#: src/gwpings.py:713
+#: src/gwpings.py:774
 #, python-brace-format
 msgid "Probing {n} targets..."
 msgstr ""
 
-#: src/gwpings.py:723
+#: src/gwpings.py:779
+#, python-brace-format
+msgid "Probing {done}/{total}..."
+msgstr ""
+
+#: src/gwpings.py:816
+#, python-brace-format
+msgid "Cancelled: {n} results."
+msgstr ""
+
+#: src/gwpings.py:818
 #, python-brace-format
 msgid "Done: {n} results."
 msgstr ""
