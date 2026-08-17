@@ -1,18 +1,21 @@
-Source: zephyr
+Source: gwdoctor
 Section: utils
 Priority: optional
-Maintainer: Lenik <zephyr@bodz.net>
+Maintainer: Lenik <gwdoctor@bodz.net>
 Build-Depends: debhelper-compat (= 13), meson, ninja-build, python3, gettext, asciidoctor
 Standards-Version: 4.6.0
-Homepage: https://github.com/lenik/zephyr
+Homepage: https://github.com/lenik/gwdoctor
 Rules-Requires-Root: no
 
-Package: zephyr
-Architecture: any
-Depends: 
-    python3, 
-    ${misc:Depends}
-Description: Meson-based CLI project template with example app
- zephyr is a template repository for small Python command-line utilities.
- It currently ships the some_puff1 example application and Debian packaging
- metadata, and includes Python unittest integration.
+Package: gwdoctor
+Architecture: all
+Depends:
+ python3,
+ ${misc:Depends}
+Description: Network filtering / connectivity diagnostics (gwpings)
+ gwdoctor helps diagnose network filtering and connectivity conditions.
+ It ships gwpings, which probes a weighted, sensitivity-tagged site list
+ via ICMP ping or HTTP GET (ncurses TUI or scriptable TSV/JSON output).
+ .
+ Includes a builtin gwf.lst curated from GFWList-style domains, gettext
+ translations, bash completion, and a man page.

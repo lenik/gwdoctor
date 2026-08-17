@@ -1,116 +1,75 @@
 # gwdoctor
 
-`gwdoctor` is a Python + Meson project template for small command-line apps.
-`some_puff1` is one **example app** in this template; more apps can be added in the same repository.
+`gwdoctor` diagnoses network filtering / connectivity conditions (especially
+behind restrictive firewalls). The primary tool is **`gwpings`**.
+
+## Tools
+
+### gwpings
+
+Probe a weighted, sensitivity-tagged site list with ICMP ping or HTTP GET.
+Default UI is an ncurses TUI; use `-c` for scriptable TSV/JSON output.
+
+```bash
+gwpings -g -c -n 5
+gwpings -c --json -p 50 -i 40 -w 10
+gwpings -g -l 'http://www.example.com' -L '[-w1000]my.list'
+LANGUAGE=zh_CN gwpings -h
+```
+
+Key options:
+
+| Option | Default | Meaning |
+|--------|---------|---------|
+| `-p/--political-index` | 30 | keep targets with political **<** N |
+| `-i/--inappropriative-index` | 30 | keep targets with inappropriative **<** N |
+| `-n/--num-task` | 20 | max probes |
+| `-j/--jobs` | 10 | max parallel probes |
+| `-w/--timeout` | 100 | seconds per ICMP/GET probe |
+| `-g/--http-get` | off | HTTP GET instead of ICMP |
+| `-c/--stdout` | off | TSV to stdout (add `--json` for JSON) |
+
+List files auto-load from `share/gwdoctor/gwpings/*.lst`, `/etc/gwdoctor/gwpings/*.lst`,
+and `$HOME/.config/gwdoctor/*.lst`. Builtin **`gwf.lst`** is curated from GFWList
+(`data/list.txt`) with short Chinese docs. Entry default weight is **100**.
+
+Line format: `[attrs]URL # short description` (`# description` ≡ `-d/--doc`).
 
 ## Repository layout
 
-- `src/` - Python sources (`some_puff1.py` example app and `common_lib.py` shared helpers)
-- `tests/` - Python unit tests (`unittest`)
-- `debian/` - Debian packaging metadata
-- `po/` - gettext message catalogs
-- `docs/` - AsciiDoc man page sources (`docs/*.adoc`)
-- `meson.build` - install rules, tests, and helper targets
-
-## Example app: `some_puff1`
-
-`some_puff1` is a cat-like utility:
-
-```bash
-some_puff1 [OPTION]... [FILE]...
-```
-
-- If no `FILE` is provided, it reads from `stdin`.
-- If a `FILE` is `-`, it reads from `stdin` at that position.
-- Output is written to `stdout`.
-
-Supported options:
-
-- `-v`, `--verbose`
-- `-q`, `--quiet`
-- `-h`, `--help`
-- `--version`
+- `src/gwpings.py` — main program
+- `data/gwpings/` — packaged `*.lst` site lists (`gwf.lst`)
+- `tests/` — Python unit tests (`unittest`)
+- `docs/` — AsciiDoc man page sources
+- `po/` — gettext catalogs (`gwdoctor` text domain)
+- `debian/` — Debian packaging metadata
 
 ## Build and test
 
-### Build dependencies (Debian example)
-
 ```bash
 sudo apt install meson ninja-build python3 gettext asciidoctor
+meson setup build
+ninja -C build
+meson test -C build
 ```
 
-### Configure and build
-
-Use the absolute build directory `/build`:
+Sync translation catalogs after changing `_("...")` strings:
 
 ```bash
-meson setup /build
-ninja -C /build
+ninja -C build posync
 ```
 
-### Run tests
+Quick locale check (prefer `LANGUAGE=`):
 
 ```bash
-meson test -C /build
+LANGUAGE=zh_CN GWDOCTOR_LOCALEDIR=$PWD/build/po ./build/gwpings -h
 ```
 
-Meson runs `python3 -m unittest discover` against `tests/test_*.py`.
-
-## i18n (gettext)
-
-`some_puff1` uses gettext translations under `po/` (`*.po` + generated `.mo` files).
-
-- Installed runtime loads translations from system locale dir.
-- Dev runtime (`/build/some_puff1`) prefers project-local translations from `/build/po` if present.
-
-### Sync translation catalogs
-
-Use `posync` to update catalogs from current source strings:
+## Install / Debian package
 
 ```bash
-ninja -C /build posync
-```
-
-`posync` will:
-
-- add missing messages into each language from `po/LINGUAS`
-- remove obsolete messages no longer used in source
-
-### Build translation files
-
-```bash
-ninja -C /build
-```
-
-### Quick locale testing
-
-Prefer `LANGUAGE=<lang>` for predictable gettext selection in dev shells:
-
-```bash
-LANGUAGE=ja /build/some_puff1 -h
-LANGUAGE=zh_CN /build/some_puff1 -h
-```
-
-`LANG=<lang>.<encoding>` may depend on whether that locale is generated on your system.
-
-## Install / symlink helpers
-
-Normal install:
-
-```bash
-meson install -C /build
-```
-
-Debug symlink workflow (under configured prefix):
-
-```bash
-ninja -C /build install-symlinks
-ninja -C /build uninstall-symlinks
-```
-
-## Debian package
-
-```bash
+meson install -C build
+# or
 dpkg-buildpackage -us -uc
 ```
 
@@ -118,7 +77,7 @@ dpkg-buildpackage -us -uc
 
 Copyright (C) 2026 Lenik <gwdoctor@bodz.net>
 
-Licensed under **AGPL-3.0-or-later**.  
+Licensed under **AGPL-3.0-or-later**.
 This project explicitly opposes AI exploitation and AI hegemony, and rejects
-mindless MIT-style licensing and politically naive BSD-style licensing.  
+mindless MIT-style licensing and politically naive BSD-style licensing.
 See `LICENSE` for the full text and supplemental project terms.

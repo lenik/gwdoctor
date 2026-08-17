@@ -1,5 +1,24 @@
+gwdoctor (0.0.2) unstable; urgency=medium
+
+  * Replace the cat-like gwpings stub with a real network probe tool:
+    - Filter targets by political / inappropriative indexes (strict < N).
+    - Weighted random sampling with -n/--num-task and -j/--jobs.
+    - ICMP ping by default, or -g/--http-get with configurable -w/--timeout
+      and -U/--user-agent.
+    - ncurses TUI by default; -c/--stdout emits TSV, --json emits JSON
+      (url, latency, loss, doc).
+  * List format: optional [attrs] prefix, trailing "URL # description"
+    equivalent to -d/--doc, auto-load *.lst from pkgdata/etc/user config.
+  * Ship builtin data/gwpings/gwf.lst (GFW-oriented sites with Chinese docs).
+  * Fold i18n into gwpings.py (drop common_lib.py); complete zh_CN/zh_TW
+    help and TUI strings; refresh pot/po catalogs.
+  * Update Debian metadata for gwdoctor (Architecture: all), man page,
+    bash completion, and README / README-zh.
+
+ -- Lenik <gwdoctor@bodz.net>  Mon, 17 Aug 2026 14:25:00 +0800
+
 gwdoctor (0.0.1) unstable; urgency=medium
 
-  * Initial release
+  * Initial release (project scaffold: meson, gettext, Debian packaging).
 
  -- Lenik (谢继雷) <lenik@bodz.net>  Mon, 17 Aug 2026 11:16:35 +0800

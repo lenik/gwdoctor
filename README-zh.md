@@ -1,116 +1,74 @@
 # gwdoctor
 
-`gwdoctor` 是一个 Python + Meson 命令行应用项目模板。  
-`some_puff1` 是此模板中的一个**示例应用**；同一仓库中可以继续添加更多应用。
+`gwdoctor` 用于诊断网络连通 / 过滤（墙内）状况。主工具是 **`gwpings`**。
+
+## 工具
+
+### gwpings
+
+对带权重与敏感度标注的网站列表做 ICMP ping 或 HTTP GET 探测。
+默认 ncurses TUI；`-c` 输出 TSV/JSON 便于脚本使用。
+
+```bash
+gwpings -g -c -n 5
+gwpings -c --json -p 50 -i 40 -w 10
+gwpings -g -l 'http://www.example.com' -L '[-w1000]my.list'
+LANGUAGE=zh_CN gwpings -h
+```
+
+主要选项：
+
+| 选项 | 默认 | 含义 |
+|------|------|------|
+| `-p/--political-index` | 30 | 仅保留 political **<** N |
+| `-i/--inappropriative-index` | 30 | 仅保留 inappropriative **<** N |
+| `-n/--num-task` | 20 | 最大探测数 |
+| `-j/--jobs` | 10 | 最大并发 |
+| `-w/--timeout` | 100 | 每次 ICMP/GET 超时（秒） |
+| `-g/--http-get` | 关 | 用 HTTP GET 代替 ICMP |
+| `-c/--stdout` | 关 | 输出 TSV（加 `--json` 则 JSON） |
+
+列表自动加载自 `share/gwdoctor/gwpings/*.lst`、`/etc/gwdoctor/gwpings/*.lst`、
+`$HOME/.config/gwdoctor/*.lst`。内置 **`gwf.lst`** 参考 GFWList（`data/list.txt`）精选域名，
+带简短中文描述。条目默认权重 **100**。
+
+行格式：`[attrs]URL # 简短中文描述`（`# description` 等价于 `-d/--doc`）。
 
 ## 仓库结构
 
-- `src/` - Python 源码（示例 `some_puff1.py` 与共享辅助模块 `common_lib.py`）
-- `tests/` - Python 单元测试（`unittest`）
-- `debian/` - Debian 打包元数据
-- `po/` - gettext 翻译目录
-- `docs/` - AsciiDoc man 页源文件（`docs/*.adoc`）
-- `meson.build` - 安装、测试与辅助目标
-
-## 示例应用：`some_puff1`
-
-`some_puff1` 是一个类似 `cat` 的工具：
-
-```bash
-some_puff1 [OPTION]... [FILE]...
-```
-
-- 如果未提供 `FILE`，则从 `stdin` 读取。
-- 如果某个 `FILE` 为 `-`，则在该位置从 `stdin` 读取。
-- 输出写入 `stdout`。
-
-支持的选项：
-
-- `-v`, `--verbose`
-- `-q`, `--quiet`
-- `-h`, `--help`
-- `--version`
+- `src/gwpings.py` — 主程序
+- `data/gwpings/` — 打包的 `*.lst` 列表（`gwf.lst`）
+- `tests/` — 单元测试
+- `docs/` — AsciiDoc man 页
+- `po/` — gettext 翻译（文本域 `gwdoctor`）
+- `debian/` — Debian 打包元数据
 
 ## 构建与测试
 
-### 构建依赖（Debian 示例）
-
 ```bash
 sudo apt install meson ninja-build python3 gettext asciidoctor
+meson setup build
+ninja -C build
+meson test -C build
 ```
 
-### 配置并构建
-
-使用绝对构建目录 `/build`：
+修改 `_("...")` 字符串后同步翻译词条：
 
 ```bash
-meson setup /build
-ninja -C /build
+ninja -C build posync
 ```
 
-### 运行测试
+快速检查中文帮助：
 
 ```bash
-meson test -C /build
+LANGUAGE=zh_CN GWDOCTOR_LOCALEDIR=$PWD/build/po ./build/gwpings -h
 ```
 
-Meson 通过 `python3 -m unittest discover` 执行 `tests/test_*.py`。
-
-## i18n（gettext）
-
-`some_puff1` 使用 `po/` 下的 gettext 翻译文件（`*.po` 与生成的 `.mo` 文件）。
-
-- 安装后运行时从系统 locale 目录加载翻译。
-- 开发态运行（`/build/some_puff1`）若存在 `/build/po`，会优先使用项目内翻译资源。
-
-### 同步翻译词条
-
-使用 `posync` 从当前源码字符串同步词条：
+## 安装 / Debian 打包
 
 ```bash
-ninja -C /build posync
-```
-
-`posync` 会：
-
-- 为 `po/LINGUAS` 中每种语言补齐缺失消息
-- 移除源码中已不再使用的废弃消息
-
-### 构建翻译文件
-
-```bash
-ninja -C /build
-```
-
-### 快速测试语言
-
-建议优先使用 `LANGUAGE=<lang>`，在开发环境中选择更稳定：
-
-```bash
-LANGUAGE=ja /build/some_puff1 -h
-LANGUAGE=zh_CN /build/some_puff1 -h
-```
-
-`LANG=<lang>.<encoding>` 是否生效取决于系统是否已生成对应 locale。
-
-## 安装 / 符号链接辅助命令
-
-常规安装：
-
-```bash
-meson install -C /build
-```
-
-调试符号链接工作流（在已配置的安装前缀下）：
-
-```bash
-ninja -C /build install-symlinks
-ninja -C /build uninstall-symlinks
-```
-
-## Debian 打包
-
-```bash
+meson install -C build
+# 或
 dpkg-buildpackage -us -uc
 ```
 
@@ -118,6 +76,6 @@ dpkg-buildpackage -us -uc
 
 Copyright (C) 2026 Lenik <gwdoctor@bodz.net>
 
-采用 **AGPL-3.0-or-later** 许可。  
-本项目明确反对 AI 剥削与 AI 霸权，反对无脑 MIT 式许可证和政治愚蠢的 BSD 式许可证。  
-完整文本及项目补充条款见 `LICENSE`。
+采用 **AGPL-3.0-or-later** 许可。
+本项目明确反对 AI 剥削与 AI 霸权，反对无脑 MIT 式许可证和政治愚蠢的 BSD 式许可证。
+完整文本见 `LICENSE`。
