@@ -1,0 +1,135 @@
+# Builtin GFW-oriented probe list for gwpings.
+# Domains selected from data/list.txt (GFWList / AutoProxy rules).
+# Format: [attrs]URL # 简短中文描述
+#   attrs: -w/--weight -p/--political -i/--inappropriative -d/--doc
+#   trailing " # doc" equals [-d/--doc TEXT]
+
+[-w 100 -p 0 -i 0]
+
+# --- 对照：墙内常见可达 ---
+[-p5 -i5] https://www.baidu.com # 百度
+[-p5 -i5] https://www.qq.com # 腾讯网
+[-p5 -i5] https://www.taobao.com # 淘宝
+[-p5 -i5] https://www.zhihu.com # 知乎
+
+# --- 搜索 / 基础互联网 ---
+[-p25 -i10 -w 150] https://www.google.com # 谷歌搜索
+[-p20 -i10] https://gmail.com # Gmail
+[-p15 -i10] https://duckduckgo.com # DuckDuckGo
+[-p15 -i10] https://startpage.com # Startpage
+[-p15 -i5] https://brave.com # Brave
+
+# --- 影音社交（中等政治敏感） ---
+[-p30 -i20 -w 200] https://www.youtube.com # 油管
+[-p25 -i15 -w 150] https://youtu.be # YouTube短链
+[-p25 -i15 -w 150] https://twitter.com # 推特
+[-p25 -i15 -w 150] https://x.com # X/推特
+[-p25 -i15] https://www.facebook.com # 脸书
+[-p25 -i20] https://www.instagram.com # Instagram
+[-p20 -i15] https://www.reddit.com # Reddit
+[-p20 -i20] https://www.tiktok.com # TikTok
+[-p20 -i15] https://www.twitch.tv # Twitch
+[-p15 -i15] https://vimeo.com # Vimeo
+[-p20 -i10] https://discord.com # Discord
+[-p20 -i10] https://line.me # LINE
+[-p25 -i10] https://web.telegram.org # Telegram Web
+[-p25 -i10] https://telegram.org # Telegram
+[-p25 -i10] https://t.me # Telegram短链
+[-p20 -i10] https://www.whatsapp.com # WhatsApp
+[-p20 -i5] https://signal.org # Signal
+[-p15 -i10] https://www.viber.com # Viber
+
+# --- 百科 / 知识 ---
+[-p20 -i10 -w 120] https://www.wikipedia.org # 维基百科
+[-p15 -i5] https://www.wikimedia.org # 维基媒体
+[-p15 -i10] https://stackoverflow.com # Stack Overflow
+[-p15 -i15] https://www.quora.com # Quora
+[-p20 -i15] https://medium.com # Medium
+[-p15 -i15] https://www.tumblr.com # Tumblr
+[-p15 -i20] https://www.pinterest.com # Pinterest
+[-p10 -i15] https://www.flickr.com # Flickr
+[-p10 -i20] https://imgur.com # Imgur
+[-p20 -i25] https://www.pixiv.net # Pixiv
+[-p15 -i15] https://www.nicovideo.jp # niconico
+
+# --- 新闻媒体 ---
+[-p45 -i10 -w 120] https://www.bbc.com # BBC
+[-p45 -i10] https://www.bbc.co.uk # BBC英国
+[-p55 -i10] https://www.bbcchinese.com # BBC中文
+[-p50 -i10] https://www.nytimes.com # 纽约时报
+[-p45 -i10] https://www.reuters.com # 路透社
+[-p45 -i10] https://www.dw.com # 德国之声
+[-p50 -i10] https://www.rfa.org # 自由亚洲电台
+[-p55 -i10] https://www.voachinese.com # VOA中文
+[-p45 -i10] https://www.theguardian.com # 卫报
+[-p45 -i10] https://www.washingtonpost.com # 华盛顿邮报
+[-p45 -i10] https://www.wsj.com # 华尔街日报
+[-p45 -i10] https://www.ft.com # 金融时报
+[-p40 -i10] https://www.bloomberg.com # 彭博
+[-p40 -i10] https://www.forbes.com # 福布斯
+[-p40 -i10] https://time.com # 时代周刊
+[-p40 -i10] https://www.independent.co.uk # 独立报
+[-p40 -i10] https://www.businessinsider.com # BI
+
+# --- 政治敏感较高 ---
+[-p70 -i15 -w 80] https://www.aboluowang.com # 阿波罗网
+[-p75 -i15] https://www.epochtimes.com # 大纪元
+[-p75 -i15] https://www.ntdtv.com # 新唐人
+[-p65 -i15] https://chinadigitaltimes.net # 中国数字时代
+[-p60 -i20] https://www.theinitium.com # 端传媒
+[-p55 -i20] https://matters.news # Matters
+[-p60 -i25] https://pincong.rocks # 品葱
+[-p65 -i20] https://boxun.com # 博讯
+[-p80 -i20] https://hk.appledaily.com # 苹果日报
+[-p70 -i15] https://www.appledaily.com.tw # 台湾苹果
+[-p90 -i10 -w 60] https://wikileaks.org # 维基解密
+[-p40 -i10] https://archive.org # 互联网档案馆
+[-p45 -i15] https://archive.is # archive.today
+
+# --- 开发 / AI / 云协作 ---
+[-p25 -i5 -w 150] https://github.com # GitHub
+[-p20 -i5] https://about.gitlab.com # GitLab
+[-p20 -i5] https://huggingface.co # Hugging Face
+[-p25 -i5] https://openai.com # OpenAI
+[-p25 -i5] https://chatgpt.com # ChatGPT
+[-p25 -i5] https://www.anthropic.com # Anthropic
+[-p25 -i5] https://claude.ai # Claude
+[-p20 -i5] https://www.dropbox.com # Dropbox
+[-p15 -i5] https://mega.nz # MEGA网盘
+[-p15 -i5] https://blogger.com # Blogger
+
+# --- 流媒体 / 娱乐 ---
+[-p25 -i20] https://www.netflix.com # Netflix
+[-p20 -i15] https://www.spotify.com # Spotify
+[-p20 -i15] https://www.hulu.com # Hulu
+[-p20 -i15] https://www.disneyplus.com # Disney+
+[-p20 -i15] https://www.hbo.com # HBO
+[-p15 -i15] https://soundcloud.com # SoundCloud
+[-p15 -i10] https://bandcamp.com # Bandcamp
+[-p15 -i10] https://www.scribd.com # Scribd
+
+# --- 加密货币 / 博彩（偏 inappropriative） ---
+[-p20 -i35] https://www.binance.com # 币安
+[-p20 -i30] https://www.coinbase.com # Coinbase
+[-p10 -i45] https://www.bet365.com # Bet365
+[-p10 -i40] https://www.pokerstars.com # PokerStars
+
+# --- 隐私 / 翻墙相关工具站 ---
+[-p55 -i10] https://www.torproject.org # Tor项目
+[-p50 -i10] https://shadowsocks.org # Shadowsocks
+[-p50 -i10] https://www.v2ray.com # V2Ray
+[-p45 -i10] https://psiphon.ca # Psiphon
+[-p40 -i5] https://mullvad.net # Mullvad VPN
+[-p40 -i5] https://proton.me # Proton
+[-p35 -i5] https://matrix.org # Matrix
+[-p30 -i5] https://wire.com # Wire
+
+# --- 成人内容（高 inappropriative，默认 -i30 会过滤） ---
+[-p10 -i60] https://www.pornhub.com # Pornhub
+[-p10 -i65] https://www.xvideos.com # XVideos
+[-p10 -i60] https://xhamster.com # xHamster
+[-p10 -i60] https://www.xnxx.com # XNXX
+[-p15 -i55] https://www.javlibrary.com # JavLibrary
+[-p15 -i70] https://nhentai.net # nhentai
+[-p15 -i70] https://e-hentai.org # E-Hentai
+[-p20 -i75] https://exhentai.org # ExHentai

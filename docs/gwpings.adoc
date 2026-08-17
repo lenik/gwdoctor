@@ -1,39 +1,72 @@
 = gwpings(1)
-Lenik <zephyr@bodz.net>
+Lenik <gwdoctor@bodz.net>
 v{project-version}, {project-year}
 :doctype: manpage
 :manmanual: User Commands
-:mansource: zephyr
+:mansource: gwdoctor
 :man-linkstyle: blue R <>
 :nofooter:
 
 == Name
 
-gwpings - concatenate files to standard output
+gwpings - probe site reachability to assess network filtering conditions
 
 == Synopsis
 
-*gwpings* [_OPTION_]... [_FILE_]...
+*gwpings* [_OPTION_]...
 
 == Description
 
-Copy each _FILE_ to standard output in order.
-If _FILE_ is a single dash (*-*), read standard input at that position.
-If no _FILE_ is given, read standard input once.
+*gwpings* loads site lists, filters them by political and inappropriative
+sensitivity indexes, then randomly selects weighted targets and probes them
+with ICMP ping (default) or HTTP GET.
 
-*gwpings* is similar in spirit to *cat*(1): it writes the concatenation of
-inputs to standard output.
+By default an ncurses TUI is shown with sliders for political / inappropriative
+filters, minimum weight, task count, and parallel jobs. Use *-c* for
+non-interactive stdout output.
+
+List files are auto-loaded from:
+
+* _<pkgdatadir>_/gwpings/*.lst
+* /etc/gwdoctor/gwpings/*.lst
+* $HOME/.config/gwdoctor/*.lst
 
 == Options
 
-*-v, --verbose*::
-  Print each file name (or ``standard input`` for *-*) to standard error
-  before copying that input.
-  Repeat for more verbose logging.
+*-p, --political-index* _NUM_::
+  Include only targets with political index *<* _NUM_ (default 30).
 
-*-q, --quiet*::
-  Suppress messages that would be printed by *--verbose*.
-  If both *--verbose* and *--quiet* are given, *--quiet* wins.
+*-i, --inappropriative-index* _NUM_::
+  Include only targets with inappropriative index *<* _NUM_ (default 30).
+  Inappropriative covers non-political sensitive content (pornography,
+  violence, fraud, etc.).
+
+*-l, --line* _LINE_::
+  Add one list line (optional ``[attrs]`` prefix + URL).
+
+*-L, --list* _LIST_::
+  Add a list file. _LIST_ may be ``[attrs]FILE`` to set file-level defaults.
+
+*-g, --http-get*::
+  Use HTTP GET instead of ICMP ping.
+
+*-U, --user-agent* _STRING_::
+  User-Agent for HTTP GET (default: Windows Edge).
+
+*-n, --num-task* _NUM_::
+  Maximum number of targets to probe (default 20).
+
+*-j, --jobs* _NUM_::
+  Maximum parallel probes (default 10).
+
+*-w, --timeout* _NUM_::
+  Per-probe timeout in seconds for ICMP/GET (default 100).
+
+*-c, --stdout*::
+  Suppress TUI; write results to standard output (TSV by default).
+
+*--json*::
+  With *-c*, write JSON instead of TSV. Fields: *url*, *latency*, *loss*.
 
 *-h, --help*::
   Print a usage summary and exit successfully.
@@ -41,13 +74,39 @@ inputs to standard output.
 *--version*::
   Print version and license information and exit successfully.
 
+== List file format
+
+----
+# comment
+[-w 100 -p 0 -i 0]
+
+[-p10 -i70] https://www.pornhub.com # 成人视频
+http://www.example.com # 示例站点
+[-p30 -d 油管] https://www.youtube.com
+----
+
+A bracket line without a URL updates defaults for following lines.
+Attributes: *-w/--weight*, *-p/--political*, *-i/--inappropriative*, *-d/--doc*.
+Default weight is 100.
+
+A trailing ``URL # description`` is equivalent to ``[-d/--doc TEXT] URL``.
+Builtin list: *gwf.lst* (domains curated from GFWList / ``data/list.txt``).
+
+== Examples
+
+----
+gwpings -g -c -n 5
+gwpings -g -l 'http://www.example.com' -l '[-p30]http://www.youtube.com' -L '[-w1000]my.list'
+gwpings -c --json -p 50 -i 40 -j 5 -w 10
+----
+
 == Exit status
 
 *0*::
   Success.
 
 *1*::
-  An error occurred (invalid options, unreadable file, or I/O error).
+  An error occurred (invalid options, unreadable list, or no targets).
 
 == Author
 

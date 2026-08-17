@@ -36,17 +36,6 @@ pkgdocdir = datadir / 'doc' / meson.project_name()
 
 subdir('po')
 
-
-common_lib_mod = custom_target(
-    'common_lib',
-    input: 'src/common_lib.py',
-    output: 'common_lib.py',
-    command: ['cp', '@INPUT@', '@OUTPUT@'],
-    build_by_default: true,
-    install: true,
-    install_dir: bindir,
-)
-
 gwpings_exe = custom_target(
     'gwpings',
     input: 'src/gwpings.py',
@@ -68,6 +57,11 @@ install_data(
     'gwpings.bash',
     install_dir: datadir / 'bash-completion' / 'completions',
     rename: 'gwpings',
+)
+
+install_data(
+    'data/gwpings/gwf.lst',
+    install_dir: datadir / meson.project_name() / 'gwpings',
 )
 
 install_data(
