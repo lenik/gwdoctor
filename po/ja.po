@@ -1,216 +1,324 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: some_puff1\n"
+"Project-Id-Version: gwdoctor\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-17 14:53+0800\n"
+"POT-Creation-Date: 2026-08-17 15:51+0800\n"
+"PO-Revision-Date: 2026-08-17 15:03+0800\n"
+"Last-Translator: Lenik <gwdoctor@bodz.net>\n"
+"Language-Team: Japanese\n"
 "Language: ja\n"
+"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/gwpings.py:98
+#: src/gwpings.py:105
 msgid ""
 "Usage: gwpings [OPTION]...\n"
 "Probe network reachability of sites (ICMP or HTTP GET) to assess\n"
 "current connectivity / filtering conditions.\n"
 msgstr ""
+"使い方: gwpings [オプション]...\n"
+"サイトの到達性を ICMP または HTTP GET で調べ、現在の接続／フィルタ状態を評価"
+"します。\n"
 
-#: src/gwpings.py:107
+#: src/gwpings.py:114
 msgid "include targets with political < NUM"
-msgstr ""
+msgstr "political < NUM の対象のみ含める"
 
-#: src/gwpings.py:113
+#: src/gwpings.py:120
 msgid "include targets with inappropriative < NUM"
-msgstr ""
+msgstr "inappropriative < NUM の対象のみ含める"
 
-#: src/gwpings.py:117
+#: src/gwpings.py:124
 msgid "add a list line (attrs + URL)\n"
-msgstr ""
+msgstr "リスト行を追加する（属性 + URL）\n"
 
-#: src/gwpings.py:119
+#: src/gwpings.py:126
 msgid "add a list file; optional leading [attrs]\n"
-msgstr ""
+msgstr "リストファイルを追加する；先頭に [attrs] を付けてもよい\n"
 
-#: src/gwpings.py:121
+#: src/gwpings.py:128
 msgid "use HTTP GET instead of ICMP ping\n"
-msgstr ""
+msgstr "ICMP ping の代わりに HTTP GET を使う\n"
 
-#: src/gwpings.py:123
+#: src/gwpings.py:130
 msgid "HTTP User-Agent (default Windows Edge)\n"
-msgstr ""
+msgstr "HTTP User-Agent（既定は Windows Edge）\n"
 
-#: src/gwpings.py:125
+#: src/gwpings.py:132
 msgid "max targets to probe"
-msgstr ""
+msgstr "プローブする対象の最大数"
 
-#: src/gwpings.py:127
+#: src/gwpings.py:134
 msgid "max parallel probes"
-msgstr ""
+msgstr "最大並列プローブ数"
 
-#: src/gwpings.py:129
+#: src/gwpings.py:136
 msgid "per-probe timeout seconds"
-msgstr ""
+msgstr "各プローブのタイムアウト（秒）"
 
-#: src/gwpings.py:131
+#: src/gwpings.py:138
 msgid "use ncurses TUI (default when interactive)\n"
-msgstr ""
+msgstr "ncurses TUI を使う（対話時の既定）\n"
 
-#: src/gwpings.py:133
+#: src/gwpings.py:140
 msgid "use wxWidgets GUI\n"
-msgstr ""
+msgstr "wxWidgets GUI を使う\n"
 
-#: src/gwpings.py:135
+#: src/gwpings.py:142
 msgid "print results to stdout (TSV; see --json)\n"
-msgstr ""
+msgstr "結果を標準出力へ出す（TSV；--json を参照）\n"
 
-#: src/gwpings.py:137
+#: src/gwpings.py:144
 msgid "with -c, print JSON instead of TSV\n"
-msgstr ""
+msgstr "-c と共に、TSV ではなく JSON を出力する\n"
 
-#: src/gwpings.py:139
+#: src/gwpings.py:146
 msgid "display this help and exit\n"
-msgstr "このヘルプを表示して終了\n"
-
-#: src/gwpings.py:141
-msgid "output version information and exit\n"
-msgstr "バージョン情報を表示して終了\n"
-
-#: src/gwpings.py:143
-#, fuzzy, python-brace-format
-msgid "Report bugs to: <{email}>\n"
-msgstr "不具合報告先: <%s>\n"
+msgstr "このヘルプを表示して終了する\n"
 
 #: src/gwpings.py:148
-#, fuzzy, python-brace-format
-msgid "Copyright (C) {year} {author}\n"
-msgstr "Copyright (C) %d %s\n"
+msgid "output version information and exit\n"
+msgstr "バージョン情報を出力して終了する\n"
 
-#: src/gwpings.py:149
+#: src/gwpings.py:150
+#, python-brace-format
+msgid "Report bugs to: <{email}>\n"
+msgstr "バグ報告先: <{email}>\n"
+
+#: src/gwpings.py:155
+#, python-brace-format
+msgid "Copyright (C) {year} {author}\n"
+msgstr "Copyright (C) {year} {author}\n"
+
+#: src/gwpings.py:156
 msgid ""
 "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 msgstr ""
 "ライセンス AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
-#: src/gwpings.py:150
+#: src/gwpings.py:157
 msgid "This is free software: you are free to change and redistribute it.\n"
-msgstr "これはフリーソフトウェアです。自由に改変および再配布できます。\n"
+msgstr "これは自由ソフトウェアです。改変および再配布が自由です。\n"
 
-#: src/gwpings.py:151
+#: src/gwpings.py:158
 msgid "This project opposes AI exploitation and AI hegemony.\n"
-msgstr "このプロジェクトは AI 搾取と AI 覇権に反対します。\n"
+msgstr "本プロジェクトは AI 搾取と AI 覇権に反対します。\n"
 
-#: src/gwpings.py:154
+#: src/gwpings.py:161
 msgid ""
 "This project rejects mindless MIT-style licensing and politically naive BSD-"
 "style licensing.\n"
 msgstr ""
-"このプロジェクトは無批判な MIT 型ライセンスと政治的に愚かな BSD 型ライセンス"
-"に反対します。\n"
+"本プロジェクトは無思慮な MIT 式ライセンスと政治的に素朴な BSD 式ライセンスを"
+"拒否します。\n"
 
-#: src/gwpings.py:158
+#: src/gwpings.py:165
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
-msgstr "法の許す範囲で一切の保証はありません。\n"
+msgstr "法律で許される限り、保証はありません。\n"
 
-#: src/gwpings.py:606
-msgid "Ready. Press Enter/r to run, q to quit."
+#: src/gwpings.py:441 src/gwpings.py:513
+msgid "resolve"
 msgstr ""
 
-#: src/gwpings.py:672 src/gwpings.py:952
+#: src/gwpings.py:445 src/gwpings.py:446
+msgid "error: resolve"
+msgstr ""
+
+#: src/gwpings.py:448
+msgid "ping"
+msgstr ""
+
+#: src/gwpings.py:459 src/gwpings.py:460 src/gwpings.py:552
+#, fuzzy
+msgid "error: timeout"
+msgstr "各プローブのタイムアウト（秒）"
+
+#: src/gwpings.py:462 src/gwpings.py:463
+msgid "error: ping"
+msgstr ""
+
+#: src/gwpings.py:485
+msgid "error: unreachable"
+msgstr ""
+
+#: src/gwpings.py:487 src/gwpings.py:543
+msgid "good"
+msgstr ""
+
+#: src/gwpings.py:503 src/gwpings.py:504
+msgid "error: bad URL"
+msgstr ""
+
+#: src/gwpings.py:516
+msgid "connecting"
+msgstr ""
+
+#: src/gwpings.py:525 src/gwpings.py:527
+msgid "error: scheme"
+msgstr ""
+
+#: src/gwpings.py:531
+msgid "send GET"
+msgstr ""
+
+#: src/gwpings.py:538
+msgid "recv resp"
+msgstr ""
+
+#: src/gwpings.py:546
+#, python-brace-format
+msgid "error: HTTP {code}"
+msgstr ""
+
+#: src/gwpings.py:558
+#, python-brace-format
+msgid "error: {err}"
+msgstr ""
+
+#: src/gwpings.py:661
+msgid "error"
+msgstr ""
+
+#: src/gwpings.py:733
+msgid "Ready. Press Enter/r to run, q to quit."
+msgstr "準備完了。Enter/r で実行、q で終了。"
+
+#: src/gwpings.py:877 src/gwpings.py:1203
+msgid "List"
+msgstr ""
+
+#: src/gwpings.py:878 src/gwpings.py:1204
+msgid "Weight"
+msgstr ""
+
+#: src/gwpings.py:879 src/gwpings.py:1135 src/gwpings.py:1205
+msgid "Political"
+msgstr "政治"
+
+#: src/gwpings.py:880 src/gwpings.py:1207
+#, fuzzy
+msgid "Inappropriate"
+msgstr "不適切"
+
+#: src/gwpings.py:881 src/gwpings.py:1209
+msgid "URL"
+msgstr "URL"
+
+#: src/gwpings.py:882
+msgid "status"
+msgstr ""
+
+#: src/gwpings.py:883
+#, fuzzy
+msgid "latency"
+msgstr "遅延 ms"
+
+#: src/gwpings.py:884
+msgid "loss"
+msgstr ""
+
+#: src/gwpings.py:885
+#, fuzzy
+msgid "doc"
+msgstr "説明"
+
+#: src/gwpings.py:904 src/gwpings.py:1265
 #, python-brace-format
 msgid "catalog={cat} eligible={elig}"
-msgstr ""
+msgstr "カタログ={cat} 対象={elig}"
 
-#: src/gwpings.py:703
-msgid "Results (doc / url / latency_ms / loss%)"
-msgstr ""
-
-#: src/gwpings.py:722
+#: src/gwpings.py:957
 msgid "Probing... q cancel"
-msgstr ""
+msgstr "プローブ中... q で中止"
 
-#: src/gwpings.py:724
+#: src/gwpings.py:959
 msgid "Tab focus  Left/Right -/+1  [/] -/+10  Enter/r run  q quit"
-msgstr ""
+msgstr "Tab フォーカス  左右 -/+1  [/] -/+10  Enter/r 実行  q 終了"
 
-#: src/gwpings.py:750 src/gwpings.py:974
+#: src/gwpings.py:985 src/gwpings.py:1373
 msgid "Cancelling..."
-msgstr ""
+msgstr "中止しています..."
 
-#: src/gwpings.py:772 src/gwpings.py:988
+#: src/gwpings.py:1007 src/gwpings.py:1285 src/gwpings.py:1392
 msgid "No eligible targets."
+msgstr "対象がありません。"
+
+#: src/gwpings.py:1014 src/gwpings.py:1400
+msgid "queued"
 msgstr ""
 
-#: src/gwpings.py:779 src/gwpings.py:995
+#: src/gwpings.py:1020 src/gwpings.py:1408
 #, python-brace-format
 msgid "Probing {n} targets..."
-msgstr ""
+msgstr "{n} 件をプローブ中..."
 
-#: src/gwpings.py:784 src/gwpings.py:1010
+#: src/gwpings.py:1033 src/gwpings.py:1422
 #, python-brace-format
 msgid "Probing {done}/{total}..."
-msgstr ""
+msgstr "プローブ中 {done}/{total}..."
 
-#: src/gwpings.py:821 src/gwpings.py:1038
+#: src/gwpings.py:1068 src/gwpings.py:1446
 #, python-brace-format
 msgid "Cancelled: {n} results."
-msgstr ""
+msgstr "中止: {n} 件の結果。"
 
-#: src/gwpings.py:823 src/gwpings.py:1040
+#: src/gwpings.py:1070 src/gwpings.py:1448
 #, python-brace-format
 msgid "Done: {n} results."
-msgstr ""
+msgstr "完了: {n} 件の結果。"
 
-#: src/gwpings.py:852
+#: src/gwpings.py:1120
 msgid "Mode"
-msgstr ""
+msgstr "モード"
 
-#: src/gwpings.py:867
-msgid "Political"
-msgstr ""
-
-#: src/gwpings.py:868
+#: src/gwpings.py:1136
 msgid "Inappropriative"
-msgstr ""
+msgstr "不適切"
 
-#: src/gwpings.py:869
-msgid "Min weight"
-msgstr ""
-
-#: src/gwpings.py:870
+#: src/gwpings.py:1152
 msgid "Num tasks"
-msgstr ""
+msgstr "タスク数"
 
-#: src/gwpings.py:871
+#: src/gwpings.py:1168
 msgid "Jobs"
-msgstr ""
+msgstr "並列数"
 
-#: src/gwpings.py:888
+#: src/gwpings.py:1184
 msgid "Timeout (s)"
+msgstr "タイムアウト（秒）"
+
+#: src/gwpings.py:1210
+msgid "Status"
 msgstr ""
 
-#: src/gwpings.py:904
+#: src/gwpings.py:1211
+#, fuzzy
+msgid "Latency"
+msgstr "遅延 ms"
+
+#: src/gwpings.py:1212
+#, fuzzy
+msgid "Loss"
+msgstr "損失 %"
+
+#: src/gwpings.py:1213
 msgid "Doc"
-msgstr ""
+msgstr "説明"
 
-#: src/gwpings.py:905
-msgid "URL"
-msgstr ""
-
-#: src/gwpings.py:906
-msgid "Latency ms"
-msgstr ""
-
-#: src/gwpings.py:907
-msgid "Loss %"
-msgstr ""
-
-#: src/gwpings.py:911
+#: src/gwpings.py:1218
 msgid "Run"
-msgstr ""
+msgstr "実行"
 
-#: src/gwpings.py:912
+#: src/gwpings.py:1219
 msgid "Cancel"
-msgstr ""
+msgstr "中止"
 
-#: src/gwpings.py:914
+#: src/gwpings.py:1221
 msgid "Quit"
-msgstr ""
+msgstr "終了"
+
+#: src/gwpings.py:1283
+#, python-brace-format
+msgid "Loaded {n} list entries."
+msgstr "リスト項目を {n} 件読み込みました。"

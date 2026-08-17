@@ -1,216 +1,324 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: some_puff1\n"
+"Project-Id-Version: gwdoctor\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-17 14:53+0800\n"
+"POT-Creation-Date: 2026-08-17 15:51+0800\n"
+"PO-Revision-Date: 2026-08-17 15:03+0800\n"
+"Last-Translator: Lenik <gwdoctor@bodz.net>\n"
+"Language-Team: Korean\n"
 "Language: ko\n"
+"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/gwpings.py:98
+#: src/gwpings.py:105
 msgid ""
 "Usage: gwpings [OPTION]...\n"
 "Probe network reachability of sites (ICMP or HTTP GET) to assess\n"
 "current connectivity / filtering conditions.\n"
 msgstr ""
+"사용법: gwpings [옵션]...\n"
+"사이트의 도달성을 ICMP 또는 HTTP GET으로 검사하여 현재 연결 / 필터링 상태를 "
+"평가합니다.\n"
 
-#: src/gwpings.py:107
+#: src/gwpings.py:114
 msgid "include targets with political < NUM"
-msgstr ""
+msgstr "political < NUM 인 대상만 포함"
 
-#: src/gwpings.py:113
+#: src/gwpings.py:120
 msgid "include targets with inappropriative < NUM"
-msgstr ""
+msgstr "inappropriative < NUM 인 대상만 포함"
 
-#: src/gwpings.py:117
+#: src/gwpings.py:124
 msgid "add a list line (attrs + URL)\n"
-msgstr ""
+msgstr "목록 행 추가 (속성 + URL)\n"
 
-#: src/gwpings.py:119
+#: src/gwpings.py:126
 msgid "add a list file; optional leading [attrs]\n"
-msgstr ""
+msgstr "목록 파일 추가; 선택적 선행 [attrs]\n"
 
-#: src/gwpings.py:121
+#: src/gwpings.py:128
 msgid "use HTTP GET instead of ICMP ping\n"
-msgstr ""
+msgstr "ICMP ping 대신 HTTP GET 사용\n"
 
-#: src/gwpings.py:123
+#: src/gwpings.py:130
 msgid "HTTP User-Agent (default Windows Edge)\n"
-msgstr ""
+msgstr "HTTP User-Agent (기본값 Windows Edge)\n"
 
-#: src/gwpings.py:125
+#: src/gwpings.py:132
 msgid "max targets to probe"
-msgstr ""
+msgstr "검사할 최대 대상 수"
 
-#: src/gwpings.py:127
+#: src/gwpings.py:134
 msgid "max parallel probes"
-msgstr ""
+msgstr "최대 병렬 검사 수"
 
-#: src/gwpings.py:129
+#: src/gwpings.py:136
 msgid "per-probe timeout seconds"
-msgstr ""
+msgstr "검사당 제한 시간(초)"
 
-#: src/gwpings.py:131
+#: src/gwpings.py:138
 msgid "use ncurses TUI (default when interactive)\n"
-msgstr ""
+msgstr "ncurses TUI 사용 (대화형 기본값)\n"
 
-#: src/gwpings.py:133
+#: src/gwpings.py:140
 msgid "use wxWidgets GUI\n"
-msgstr ""
+msgstr "wxWidgets GUI 사용\n"
 
-#: src/gwpings.py:135
+#: src/gwpings.py:142
 msgid "print results to stdout (TSV; see --json)\n"
-msgstr ""
+msgstr "결과를 표준 출력으로 출력 (TSV; --json 참고)\n"
 
-#: src/gwpings.py:137
+#: src/gwpings.py:144
 msgid "with -c, print JSON instead of TSV\n"
-msgstr ""
+msgstr "-c와 함께 TSV 대신 JSON 출력\n"
 
-#: src/gwpings.py:139
+#: src/gwpings.py:146
 msgid "display this help and exit\n"
-msgstr "도움말을 표시하고 종료\n"
-
-#: src/gwpings.py:141
-msgid "output version information and exit\n"
-msgstr "버전 정보를 표시하고 종료\n"
-
-#: src/gwpings.py:143
-#, fuzzy, python-brace-format
-msgid "Report bugs to: <{email}>\n"
-msgstr "버그 제보: <%s>\n"
+msgstr "이 도움말을 표시하고 종료\n"
 
 #: src/gwpings.py:148
-#, fuzzy, python-brace-format
-msgid "Copyright (C) {year} {author}\n"
-msgstr "저작권 (C) %d %s\n"
+msgid "output version information and exit\n"
+msgstr "버전 정보를 출력하고 종료\n"
 
-#: src/gwpings.py:149
+#: src/gwpings.py:150
+#, python-brace-format
+msgid "Report bugs to: <{email}>\n"
+msgstr "버그 보고: <{email}>\n"
+
+#: src/gwpings.py:155
+#, python-brace-format
+msgid "Copyright (C) {year} {author}\n"
+msgstr "Copyright (C) {year} {author}\n"
+
+#: src/gwpings.py:156
 msgid ""
 "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 msgstr ""
 "라이선스 AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
-#: src/gwpings.py:150
+#: src/gwpings.py:157
 msgid "This is free software: you are free to change and redistribute it.\n"
-msgstr "이것은 자유 소프트웨어이며 자유롭게 수정 및 재배포할 수 있습니다.\n"
+msgstr "이것은 자유 소프트웨어입니다. 변경 및 재배포가 자유롭습니다.\n"
 
-#: src/gwpings.py:151
+#: src/gwpings.py:158
 msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "이 프로젝트는 AI 착취와 AI 패권에 반대합니다.\n"
 
-#: src/gwpings.py:154
+#: src/gwpings.py:161
 msgid ""
 "This project rejects mindless MIT-style licensing and politically naive BSD-"
 "style licensing.\n"
 msgstr ""
-"이 프로젝트는 무비판적 MIT식 라이선스와 정치적으로 어리석은 BSD식 라이선스를 "
-"거부합니다.\n"
+"이 프로젝트는 무분별한 MIT식 라이선스와 정치적으로 순진한 BSD식 라이선스를 거"
+"부합니다.\n"
 
-#: src/gwpings.py:158
+#: src/gwpings.py:165
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "법이 허용하는 한 어떠한 보증도 없습니다.\n"
 
-#: src/gwpings.py:606
-msgid "Ready. Press Enter/r to run, q to quit."
+#: src/gwpings.py:441 src/gwpings.py:513
+msgid "resolve"
 msgstr ""
 
-#: src/gwpings.py:672 src/gwpings.py:952
+#: src/gwpings.py:445 src/gwpings.py:446
+msgid "error: resolve"
+msgstr ""
+
+#: src/gwpings.py:448
+msgid "ping"
+msgstr ""
+
+#: src/gwpings.py:459 src/gwpings.py:460 src/gwpings.py:552
+#, fuzzy
+msgid "error: timeout"
+msgstr "검사당 제한 시간(초)"
+
+#: src/gwpings.py:462 src/gwpings.py:463
+msgid "error: ping"
+msgstr ""
+
+#: src/gwpings.py:485
+msgid "error: unreachable"
+msgstr ""
+
+#: src/gwpings.py:487 src/gwpings.py:543
+msgid "good"
+msgstr ""
+
+#: src/gwpings.py:503 src/gwpings.py:504
+msgid "error: bad URL"
+msgstr ""
+
+#: src/gwpings.py:516
+msgid "connecting"
+msgstr ""
+
+#: src/gwpings.py:525 src/gwpings.py:527
+msgid "error: scheme"
+msgstr ""
+
+#: src/gwpings.py:531
+msgid "send GET"
+msgstr ""
+
+#: src/gwpings.py:538
+msgid "recv resp"
+msgstr ""
+
+#: src/gwpings.py:546
+#, python-brace-format
+msgid "error: HTTP {code}"
+msgstr ""
+
+#: src/gwpings.py:558
+#, python-brace-format
+msgid "error: {err}"
+msgstr ""
+
+#: src/gwpings.py:661
+msgid "error"
+msgstr ""
+
+#: src/gwpings.py:733
+msgid "Ready. Press Enter/r to run, q to quit."
+msgstr "준비됨. Enter/r 실행, q 종료."
+
+#: src/gwpings.py:877 src/gwpings.py:1203
+msgid "List"
+msgstr ""
+
+#: src/gwpings.py:878 src/gwpings.py:1204
+msgid "Weight"
+msgstr ""
+
+#: src/gwpings.py:879 src/gwpings.py:1135 src/gwpings.py:1205
+msgid "Political"
+msgstr "정치"
+
+#: src/gwpings.py:880 src/gwpings.py:1207
+#, fuzzy
+msgid "Inappropriate"
+msgstr "부적절"
+
+#: src/gwpings.py:881 src/gwpings.py:1209
+msgid "URL"
+msgstr "URL"
+
+#: src/gwpings.py:882
+msgid "status"
+msgstr ""
+
+#: src/gwpings.py:883
+#, fuzzy
+msgid "latency"
+msgstr "지연 ms"
+
+#: src/gwpings.py:884
+msgid "loss"
+msgstr ""
+
+#: src/gwpings.py:885
+#, fuzzy
+msgid "doc"
+msgstr "설명"
+
+#: src/gwpings.py:904 src/gwpings.py:1265
 #, python-brace-format
 msgid "catalog={cat} eligible={elig}"
-msgstr ""
+msgstr "목록={cat} 적합={elig}"
 
-#: src/gwpings.py:703
-msgid "Results (doc / url / latency_ms / loss%)"
-msgstr ""
-
-#: src/gwpings.py:722
+#: src/gwpings.py:957
 msgid "Probing... q cancel"
-msgstr ""
+msgstr "검사 중... q 취소"
 
-#: src/gwpings.py:724
+#: src/gwpings.py:959
 msgid "Tab focus  Left/Right -/+1  [/] -/+10  Enter/r run  q quit"
-msgstr ""
+msgstr "Tab 초점  좌/우 -/+1  [/] -/+10  Enter/r 실행  q 종료"
 
-#: src/gwpings.py:750 src/gwpings.py:974
+#: src/gwpings.py:985 src/gwpings.py:1373
 msgid "Cancelling..."
-msgstr ""
+msgstr "취소 중..."
 
-#: src/gwpings.py:772 src/gwpings.py:988
+#: src/gwpings.py:1007 src/gwpings.py:1285 src/gwpings.py:1392
 msgid "No eligible targets."
+msgstr "적합한 대상이 없습니다."
+
+#: src/gwpings.py:1014 src/gwpings.py:1400
+msgid "queued"
 msgstr ""
 
-#: src/gwpings.py:779 src/gwpings.py:995
+#: src/gwpings.py:1020 src/gwpings.py:1408
 #, python-brace-format
 msgid "Probing {n} targets..."
-msgstr ""
+msgstr "{n}개 대상 검사 중..."
 
-#: src/gwpings.py:784 src/gwpings.py:1010
+#: src/gwpings.py:1033 src/gwpings.py:1422
 #, python-brace-format
 msgid "Probing {done}/{total}..."
-msgstr ""
+msgstr "검사 중 {done}/{total}..."
 
-#: src/gwpings.py:821 src/gwpings.py:1038
+#: src/gwpings.py:1068 src/gwpings.py:1446
 #, python-brace-format
 msgid "Cancelled: {n} results."
-msgstr ""
+msgstr "취소됨: {n}개 결과."
 
-#: src/gwpings.py:823 src/gwpings.py:1040
+#: src/gwpings.py:1070 src/gwpings.py:1448
 #, python-brace-format
 msgid "Done: {n} results."
-msgstr ""
+msgstr "완료: {n}개 결과."
 
-#: src/gwpings.py:852
+#: src/gwpings.py:1120
 msgid "Mode"
-msgstr ""
+msgstr "모드"
 
-#: src/gwpings.py:867
-msgid "Political"
-msgstr ""
-
-#: src/gwpings.py:868
+#: src/gwpings.py:1136
 msgid "Inappropriative"
-msgstr ""
+msgstr "부적절"
 
-#: src/gwpings.py:869
-msgid "Min weight"
-msgstr ""
-
-#: src/gwpings.py:870
+#: src/gwpings.py:1152
 msgid "Num tasks"
-msgstr ""
+msgstr "작업 수"
 
-#: src/gwpings.py:871
+#: src/gwpings.py:1168
 msgid "Jobs"
-msgstr ""
+msgstr "병렬 수"
 
-#: src/gwpings.py:888
+#: src/gwpings.py:1184
 msgid "Timeout (s)"
+msgstr "제한 시간(초)"
+
+#: src/gwpings.py:1210
+msgid "Status"
 msgstr ""
 
-#: src/gwpings.py:904
+#: src/gwpings.py:1211
+#, fuzzy
+msgid "Latency"
+msgstr "지연 ms"
+
+#: src/gwpings.py:1212
+#, fuzzy
+msgid "Loss"
+msgstr "손실 %"
+
+#: src/gwpings.py:1213
 msgid "Doc"
-msgstr ""
+msgstr "설명"
 
-#: src/gwpings.py:905
-msgid "URL"
-msgstr ""
-
-#: src/gwpings.py:906
-msgid "Latency ms"
-msgstr ""
-
-#: src/gwpings.py:907
-msgid "Loss %"
-msgstr ""
-
-#: src/gwpings.py:911
+#: src/gwpings.py:1218
 msgid "Run"
-msgstr ""
+msgstr "실행"
 
-#: src/gwpings.py:912
+#: src/gwpings.py:1219
 msgid "Cancel"
-msgstr ""
+msgstr "취소"
 
-#: src/gwpings.py:914
+#: src/gwpings.py:1221
 msgid "Quit"
-msgstr ""
+msgstr "종료"
+
+#: src/gwpings.py:1283
+#, python-brace-format
+msgid "Loaded {n} list entries."
+msgstr "목록 항목 {n}개를 불러왔습니다."
