@@ -18,6 +18,7 @@ import socket
 import statistics
 import subprocess
 import sys
+import threading
 import time
 import urllib.request
 from dataclasses import dataclass
@@ -116,7 +117,7 @@ def usage(out: TextIO) -> None:
     out.write(_("add a list line (attrs + URL)\n"))
     out.write("  -L, --list LIST        ")
     out.write(_("add a list file; optional leading [attrs]\n"))
-    out.write("  -g, --http-get         ")
+    out.write("  -H, --http-get         ")
     out.write(_("use HTTP GET instead of ICMP ping\n"))
     out.write("  -U, --user-agent STR   ")
     out.write(_("HTTP User-Agent (default Windows Edge)\n"))
@@ -126,8 +127,12 @@ def usage(out: TextIO) -> None:
     out.write(_("max parallel probes") + f" (default {DEFAULT_JOBS})\n")
     out.write("  -w, --timeout NUM      ")
     out.write(_("per-probe timeout seconds") + f" (default {DEFAULT_TIMEOUT})\n")
+    out.write("  -t, --tui             ")
+    out.write(_("use ncurses TUI (default when interactive)\n"))
+    out.write("  -g, --gui             ")
+    out.write(_("use wxWidgets GUI\n"))
     out.write("  -c, --stdout           ")
-    out.write(_("suppress TUI; print results to stdout\n"))
+    out.write(_("print results to stdout (TSV; see --json)\n"))
     out.write("      --json             ")
     out.write(_("with -c, print JSON instead of TSV\n"))
     out.write("  -h, --help             ")
@@ -821,18 +826,253 @@ def run_tui(state: TuiState) -> int:
     return 0
 
 
+def run_gui(state: TuiState) -> int:
+    try:
+        import wx
+    except ImportError:
+        print(
+            "gwpings: wxWidgets Python bindings not found (install python3-wxgtk4.0)",
+            file=sys.stderr,
+        )
+        return 1
+
+    class GwpingsFrame(wx.Frame):
+        def __init__(self) -> None:
+            super().__init__(None, title="gwpings", size=(900, 640))
+            self._cancel = False
+            self._worker: threading.Thread | None = None
+
+            panel = wx.Panel(self)
+            root = wx.BoxSizer(wx.VERTICAL)
+
+            meta = wx.BoxSizer(wx.HORIZONTAL)
+            self.mode_choice = wx.Choice(panel, choices=["ICMP", "HTTP GET"])
+            self.mode_choice.SetSelection(1 if state.http_get else 0)
+            meta.Add(
+                wx.StaticText(panel, label=_("Mode")),
+                0,
+                wx.ALIGN_CENTER_VERTICAL | wx.RIGHT,
+                6,
+            )
+            meta.Add(self.mode_choice, 0, wx.RIGHT, 16)
+            self.info_label = wx.StaticText(panel, label="")
+            meta.Add(self.info_label, 1, wx.ALIGN_CENTER_VERTICAL)
+            root.Add(meta, 0, wx.EXPAND | wx.ALL, 8)
+
+            grid = wx.FlexGridSizer(5, 3, 8, 8)
+            grid.AddGrowableCol(1, 1)
+            self.sliders: dict[str, wx.Slider] = {}
+            self.slider_labels: dict[str, wx.StaticText] = {}
+            specs = [
+                ("political", _("Political"), state.political, 0, 100),
+                ("inappropriative", _("Inappropriative"), state.inappropriative, 0, 100),
+                ("weight", _("Min weight"), state.weight, 0, 1000),
+                ("num_task", _("Num tasks"), state.num_task, 1, 200),
+                ("jobs", _("Jobs"), state.jobs, 1, 64),
+            ]
+            for key, title, value, lo, hi in specs:
+                grid.Add(wx.StaticText(panel, label=title), 0, wx.ALIGN_CENTER_VERTICAL)
+                slider = wx.Slider(
+                    panel, value=int(value), minValue=lo, maxValue=hi, style=wx.SL_HORIZONTAL
+                )
+                label = wx.StaticText(panel, label=str(int(value)), size=(48, -1))
+                self.sliders[key] = slider
+                self.slider_labels[key] = label
+                slider.Bind(wx.EVT_SLIDER, self._on_slider)
+                grid.Add(slider, 1, wx.EXPAND)
+                grid.Add(label, 0, wx.ALIGN_CENTER_VERTICAL)
+            root.Add(grid, 0, wx.EXPAND | wx.LEFT | wx.RIGHT, 8)
+
+            timeout_row = wx.BoxSizer(wx.HORIZONTAL)
+            timeout_row.Add(
+                wx.StaticText(panel, label=_("Timeout (s)")),
+                0,
+                wx.ALIGN_CENTER_VERTICAL | wx.RIGHT,
+                6,
+            )
+            self.timeout_spin = wx.SpinCtrlDouble(
+                panel, min=0.1, max=3600.0, initial=float(state.timeout), inc=0.5
+            )
+            self.timeout_spin.SetDigits(1)
+            timeout_row.Add(self.timeout_spin, 0)
+            root.Add(timeout_row, 0, wx.ALL, 8)
+
+            self.status_label = wx.StaticText(panel, label=state.status)
+            root.Add(self.status_label, 0, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.BOTTOM, 8)
+
+            self.list = wx.ListCtrl(panel, style=wx.LC_REPORT | wx.LC_SINGLE_SEL)
+            self.list.AppendColumn(_("Doc"), width=120)
+            self.list.AppendColumn(_("URL"), width=360)
+            self.list.AppendColumn(_("Latency ms"), width=100)
+            self.list.AppendColumn(_("Loss %"), width=80)
+            root.Add(self.list, 1, wx.EXPAND | wx.LEFT | wx.RIGHT, 8)
+
+            buttons = wx.BoxSizer(wx.HORIZONTAL)
+            self.run_btn = wx.Button(panel, label=_("Run"))
+            self.cancel_btn = wx.Button(panel, label=_("Cancel"))
+            self.cancel_btn.Disable()
+            self.quit_btn = wx.Button(panel, label=_("Quit"))
+            self.run_btn.Bind(wx.EVT_BUTTON, self._on_run)
+            self.cancel_btn.Bind(wx.EVT_BUTTON, self._on_cancel)
+            self.quit_btn.Bind(wx.EVT_BUTTON, lambda _evt: self.Close())
+            buttons.Add(self.run_btn, 0, wx.RIGHT, 8)
+            buttons.Add(self.cancel_btn, 0, wx.RIGHT, 8)
+            buttons.AddStretchSpacer(1)
+            buttons.Add(self.quit_btn, 0)
+            root.Add(buttons, 0, wx.EXPAND | wx.ALL, 8)
+
+            panel.SetSizer(root)
+            self._refresh_info()
+            self.Centre()
+
+        def _on_slider(self, _evt) -> None:
+            for key, slider in self.sliders.items():
+                self.slider_labels[key].SetLabel(str(slider.GetValue()))
+            self._apply_sliders_to_state()
+            self._refresh_info()
+
+        def _apply_sliders_to_state(self) -> None:
+            state.political = self.sliders["political"].GetValue()
+            state.inappropriative = self.sliders["inappropriative"].GetValue()
+            state.weight = self.sliders["weight"].GetValue()
+            state.num_task = self.sliders["num_task"].GetValue()
+            state.jobs = self.sliders["jobs"].GetValue()
+            state.timeout = float(self.timeout_spin.GetValue())
+            state.http_get = self.mode_choice.GetSelection() == 1
+
+        def _refresh_info(self) -> None:
+            self._apply_sliders_to_state()
+            eligible = filter_targets(
+                state.catalog,
+                political_max=state.political,
+                inappropriative_max=state.inappropriative,
+                min_weight=state.weight,
+            )
+            self.info_label.SetLabel(
+                _("catalog={cat} eligible={elig}").format(
+                    cat=len(state.catalog), elig=len(eligible)
+                )
+            )
+
+        def _set_status(self, text: str) -> None:
+            self.status_label.SetLabel(text)
+
+        def _clear_results(self) -> None:
+            self.list.DeleteAllItems()
+            state.results = []
+
+        def _append_result(self, res: ProbeResult) -> None:
+            state.results.append(res)
+            idx = self.list.InsertItem(self.list.GetItemCount(), res.doc or "")
+            self.list.SetItem(idx, 1, res.url)
+            lat = "-" if res.latency_ms is None else f"{res.latency_ms:.1f}"
+            self.list.SetItem(idx, 2, lat)
+            self.list.SetItem(idx, 3, f"{res.loss_pct:.1f}")
+
+        def _on_cancel(self, _evt) -> None:
+            self._cancel = True
+            self._set_status(_("Cancelling..."))
+
+        def _on_run(self, _evt) -> None:
+            if self._worker and self._worker.is_alive():
+                return
+            self._apply_sliders_to_state()
+            eligible = filter_targets(
+                state.catalog,
+                political_max=state.political,
+                inappropriative_max=state.inappropriative,
+                min_weight=state.weight,
+            )
+            picks = weighted_sample(eligible, state.num_task)
+            if not picks:
+                self._set_status(_("No eligible targets."))
+                self._clear_results()
+                return
+
+            self._cancel = False
+            self._clear_results()
+            total = len(picks)
+            self._set_status(_("Probing {n} targets...").format(n=total))
+            self.run_btn.Disable()
+            self.cancel_btn.Enable()
+            self.mode_choice.Disable()
+            for slider in self.sliders.values():
+                slider.Disable()
+            self.timeout_spin.Disable()
+
+            done_count = {"n": 0}
+
+            def on_result(res: ProbeResult) -> None:
+                def ui() -> None:
+                    self._append_result(res)
+                    done_count["n"] += 1
+                    self._set_status(
+                        _("Probing {done}/{total}...").format(
+                            done=done_count["n"], total=total
+                        )
+                    )
+
+                wx.CallAfter(ui)
+
+            def work() -> None:
+                got = run_probes(
+                    picks,
+                    http_get=state.http_get,
+                    timeout=state.timeout,
+                    user_agent=state.user_agent,
+                    jobs=state.jobs,
+                    on_result=on_result,
+                    should_cancel=lambda: self._cancel,
+                )
+
+                def finish() -> None:
+                    self.list.DeleteAllItems()
+                    state.results = got
+                    for res in got:
+                        idx = self.list.InsertItem(self.list.GetItemCount(), res.doc or "")
+                        self.list.SetItem(idx, 1, res.url)
+                        lat = "-" if res.latency_ms is None else f"{res.latency_ms:.1f}"
+                        self.list.SetItem(idx, 2, lat)
+                        self.list.SetItem(idx, 3, f"{res.loss_pct:.1f}")
+                    if self._cancel:
+                        self._set_status(_("Cancelled: {n} results.").format(n=len(got)))
+                    else:
+                        self._set_status(_("Done: {n} results.").format(n=len(got)))
+                    self.run_btn.Enable()
+                    self.cancel_btn.Disable()
+                    self.mode_choice.Enable()
+                    for slider in self.sliders.values():
+                        slider.Enable()
+                    self.timeout_spin.Enable()
+                    self._refresh_info()
+
+                wx.CallAfter(finish)
+
+            self._worker = threading.Thread(target=work, daemon=True)
+            self._worker.start()
+
+    app = wx.App(False)
+    frame = GwpingsFrame()
+    frame.Show()
+    app.MainLoop()
+    return 0
+
+
 def build_arg_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="gwpings", add_help=False)
     p.add_argument("-p", "--political-index", type=int, default=DEFAULT_POLITICAL)
     p.add_argument("-i", "--inappropriative-index", type=int, default=DEFAULT_INAPPROPRIATIVE)
     p.add_argument("-l", "--line", action="append", default=[])
     p.add_argument("-L", "--list", action="append", default=[])
-    p.add_argument("-g", "--http-get", action="store_true")
+    p.add_argument("-H", "--http-get", action="store_true")
     p.add_argument("-U", "--user-agent", default=DEFAULT_USER_AGENT)
     p.add_argument("-n", "--num-task", type=int, default=DEFAULT_NUM_TASK)
     p.add_argument("-j", "--jobs", type=int, default=DEFAULT_JOBS)
     p.add_argument("-w", "--timeout", type=float, default=DEFAULT_TIMEOUT)
-    p.add_argument("-c", "--stdout", action="store_true")
+    ui = p.add_mutually_exclusive_group()
+    ui.add_argument("-t", "--tui", action="store_true", help="ncurses TUI")
+    ui.add_argument("-g", "--gui", action="store_true", help="wxWidgets GUI")
+    ui.add_argument("-c", "--stdout", action="store_true", help="stdout results")
     p.add_argument("--json", action="store_true")
     p.add_argument("-h", "--help", action="store_true")
     p.add_argument("--version", action="store_true")
@@ -917,6 +1157,9 @@ def main(argv: list[str]) -> int:
         user_agent=args.user_agent,
         catalog=catalog,
     )
+    if args.gui:
+        return run_gui(state)
+    # Default interactive mode is TUI; -t/--tui selects it explicitly.
     return run_tui(state)
 
 
