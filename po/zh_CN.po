@@ -1,68 +1,138 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: some_puff1\n"
+"Project-Id-Version: gwdoctor\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-25 17:19+0800\n"
+"POT-Creation-Date: 2026-08-17 14:12+0800\n"
+"PO-Revision-Date: 2026-08-17 14:12+0800\n"
+"Last-Translator: Lenik <gwdoctor@bodz.net>\n"
+"Language-Team: Chinese (Simplified)\n"
 "Language: zh_CN\n"
+"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/some_puff1.py:16
+#: src/gwpings.py:95
 msgid ""
-"Usage: some_puff1 [OPTION]... [FILE]...\n"
-"Concatenate FILE(s) to standard output. With no FILE, or when FILE is -,\n"
-"read standard input.\n"
+"Usage: gwpings [OPTION]...\n"
+"Probe network reachability of sites (ICMP or HTTP GET) to assess\n"
+"current connectivity / filtering conditions.\n"
 msgstr ""
-"用法：some_puff1 [选项]... [文件]...\n"
-"将文件内容连接并输出到标准输出。若未提供文件，或文件为 -，\n"
-"则从标准输入读取。\n"
+"用法：gwpings [选项]...\n"
+"探测站点可达性（ICMP 或 HTTP GET），用于评估当前网络连通 / 过滤状况。\n"
 
-#: src/some_puff1.py:22
-msgid "repeat for more verbose loggings\n"
-msgstr "重复使用以输出更多详细日志\n"
+#: src/gwpings.py:104
+msgid "include targets with political < NUM"
+msgstr "仅包含政治敏感度 < NUM 的目标"
 
-#: src/some_puff1.py:24
-msgid "show less logging messages\n"
-msgstr "显示更少的日志消息\n"
+#: src/gwpings.py:110
+msgid "include targets with inappropriative < NUM"
+msgstr "仅包含不适宜敏感度 < NUM 的目标"
 
-#: src/some_puff1.py:26
+#: src/gwpings.py:114
+msgid "add a list line (attrs + URL)\n"
+msgstr "添加一条列表行（属性 + URL）\n"
+
+#: src/gwpings.py:116
+msgid "add a list file; optional leading [attrs]\n"
+msgstr "添加列表文件；可选前置 [属性]\n"
+
+#: src/gwpings.py:118
+msgid "use HTTP GET instead of ICMP ping\n"
+msgstr "使用 HTTP GET 代替 ICMP ping\n"
+
+#: src/gwpings.py:120
+msgid "HTTP User-Agent (default Windows Edge)\n"
+msgstr "HTTP User-Agent（默认 Windows Edge）\n"
+
+#: src/gwpings.py:122
+msgid "max targets to probe"
+msgstr "最大探测目标数"
+
+#: src/gwpings.py:124
+msgid "max parallel probes"
+msgstr "最大并行探测数"
+
+#: src/gwpings.py:126
+msgid "per-probe timeout seconds"
+msgstr "每次探测超时秒数"
+
+#: src/gwpings.py:128
+msgid "suppress TUI; print results to stdout\n"
+msgstr "禁用 TUI，将结果输出到标准输出\n"
+
+#: src/gwpings.py:130
+msgid "with -c, print JSON instead of TSV\n"
+msgstr "配合 -c，以 JSON 代替 TSV 输出\n"
+
+#: src/gwpings.py:132
 msgid "display this help and exit\n"
 msgstr "显示此帮助并退出\n"
 
-#: src/some_puff1.py:28
+#: src/gwpings.py:134
 msgid "output version information and exit\n"
 msgstr "输出版本信息并退出\n"
 
-#: src/some_puff1.py:30
-#, fuzzy, python-brace-format
+#: src/gwpings.py:136
+#, python-brace-format
 msgid "Report bugs to: <{email}>\n"
-msgstr "报告问题到：<%s>\n"
+msgstr "报告问题至：<{email}>\n"
 
-#: src/some_puff1.py:35
-#, fuzzy, python-brace-format
+#: src/gwpings.py:141
+#, python-brace-format
 msgid "Copyright (C) {year} {author}\n"
-msgstr "版权所有 (C) %d %s\n"
+msgstr "版权所有 (C) {year} {author}\n"
 
-#: src/some_puff1.py:36
+#: src/gwpings.py:142
 msgid ""
 "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 msgstr ""
 "许可证 AGPL-3.0-or-later：<https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
-#: src/some_puff1.py:37
+#: src/gwpings.py:143
 msgid "This is free software: you are free to change and redistribute it.\n"
 msgstr "这是自由软件：你可以自由修改并重新分发。\n"
 
-#: src/some_puff1.py:38
+#: src/gwpings.py:144
 msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "本项目反对 AI 剥削与 AI 霸权。\n"
 
-#: src/some_puff1.py:41
+#: src/gwpings.py:147
 msgid ""
 "This project rejects mindless MIT-style licensing and politically naive BSD-"
 "style licensing.\n"
 msgstr "本项目反对无脑 MIT 式许可证和政治愚蠢 BSD 式许可证。\n"
 
-#: src/some_puff1.py:45
+#: src/gwpings.py:151
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "在法律允许范围内，不提供任何担保。\n"
+
+#: src/gwpings.py:571
+msgid "Ready. Press Enter/r to run, q to quit."
+msgstr "就绪。按 Enter/r 开始探测，q 退出。"
+
+#: src/gwpings.py:641
+#, python-brace-format
+msgid "catalog={cat} eligible={elig}"
+msgstr "目录={cat} 符合条件={elig}"
+
+#: src/gwpings.py:669
+msgid "Results (doc / url / latency_ms / loss%)"
+msgstr "结果（描述 / url / 延迟_ms / 丢包%）"
+
+#: src/gwpings.py:685
+msgid "Tab focus  Left/Right -/+1  [/] -/+10  Enter/r run  q quit"
+msgstr "Tab 切换焦点  左/右 -/+1  [/] -/+10  Enter/r 运行  q 退出"
+
+#: src/gwpings.py:710
+msgid "No eligible targets."
+msgstr "没有符合条件的目标。"
+
+#: src/gwpings.py:713
+#, python-brace-format
+msgid "Probing {n} targets..."
+msgstr "正在探测 {n} 个目标..."
+
+#: src/gwpings.py:723
+#, python-brace-format
+msgid "Done: {n} results."
+msgstr "完成：{n} 条结果。"

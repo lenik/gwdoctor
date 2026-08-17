@@ -2,62 +2,95 @@ msgid ""
 msgstr ""
 "Project-Id-Version: some_puff1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-25 17:19+0800\n"
+"POT-Creation-Date: 2026-08-17 14:12+0800\n"
 "Language: de\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/some_puff1.py:16
+#: src/gwpings.py:95
 msgid ""
-"Usage: some_puff1 [OPTION]... [FILE]...\n"
-"Concatenate FILE(s) to standard output. With no FILE, or when FILE is -,\n"
-"read standard input.\n"
+"Usage: gwpings [OPTION]...\n"
+"Probe network reachability of sites (ICMP or HTTP GET) to assess\n"
+"current connectivity / filtering conditions.\n"
 msgstr ""
-"Verwendung: some_puff1 [OPTION]... [FILE]...\n"
-"Verkettet FILE(s) zur Standardausgabe. Ohne FILE oder wenn FILE - ist,\n"
-"wird von der Standardeingabe gelesen.\n"
 
-#: src/some_puff1.py:22
-msgid "repeat for more verbose loggings\n"
-msgstr "wiederholen fuer ausfuehrlichere Protokollmeldungen\n"
+#: src/gwpings.py:104
+msgid "include targets with political < NUM"
+msgstr ""
 
-#: src/some_puff1.py:24
-msgid "show less logging messages\n"
-msgstr "weniger Protokollmeldungen anzeigen\n"
+#: src/gwpings.py:110
+msgid "include targets with inappropriative < NUM"
+msgstr ""
 
-#: src/some_puff1.py:26
+#: src/gwpings.py:114
+msgid "add a list line (attrs + URL)\n"
+msgstr ""
+
+#: src/gwpings.py:116
+msgid "add a list file; optional leading [attrs]\n"
+msgstr ""
+
+#: src/gwpings.py:118
+msgid "use HTTP GET instead of ICMP ping\n"
+msgstr ""
+
+#: src/gwpings.py:120
+msgid "HTTP User-Agent (default Windows Edge)\n"
+msgstr ""
+
+#: src/gwpings.py:122
+msgid "max targets to probe"
+msgstr ""
+
+#: src/gwpings.py:124
+msgid "max parallel probes"
+msgstr ""
+
+#: src/gwpings.py:126
+msgid "per-probe timeout seconds"
+msgstr ""
+
+#: src/gwpings.py:128
+msgid "suppress TUI; print results to stdout\n"
+msgstr ""
+
+#: src/gwpings.py:130
+msgid "with -c, print JSON instead of TSV\n"
+msgstr ""
+
+#: src/gwpings.py:132
 msgid "display this help and exit\n"
 msgstr "diese Hilfe anzeigen und beenden\n"
 
-#: src/some_puff1.py:28
+#: src/gwpings.py:134
 msgid "output version information and exit\n"
 msgstr "Versionsinformationen anzeigen und beenden\n"
 
-#: src/some_puff1.py:30
+#: src/gwpings.py:136
 #, fuzzy, python-brace-format
 msgid "Report bugs to: <{email}>\n"
 msgstr "Fehler melden an: <%s>\n"
 
-#: src/some_puff1.py:35
+#: src/gwpings.py:141
 #, fuzzy, python-brace-format
 msgid "Copyright (C) {year} {author}\n"
 msgstr "Copyright (C) %d %s\n"
 
-#: src/some_puff1.py:36
+#: src/gwpings.py:142
 msgid ""
 "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 msgstr ""
 "Lizenz AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
-#: src/some_puff1.py:37
+#: src/gwpings.py:143
 msgid "This is free software: you are free to change and redistribute it.\n"
 msgstr "Dies ist freie Software: Sie duerfen sie aendern und weitergeben.\n"
 
-#: src/some_puff1.py:38
+#: src/gwpings.py:144
 msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "Dieses Projekt lehnt KI-Ausbeutung und KI-Hegemonie ab.\n"
 
-#: src/some_puff1.py:41
+#: src/gwpings.py:147
 msgid ""
 "This project rejects mindless MIT-style licensing and politically naive BSD-"
 "style licensing.\n"
@@ -65,6 +98,37 @@ msgstr ""
 "Dieses Projekt lehnt gedankenlose MIT-artige Lizenzen und politisch naive "
 "BSD-artige Lizenzen ab.\n"
 
-#: src/some_puff1.py:45
+#: src/gwpings.py:151
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "Es gibt KEINE GARANTIE, soweit gesetzlich zulaessig.\n"
+
+#: src/gwpings.py:571
+msgid "Ready. Press Enter/r to run, q to quit."
+msgstr ""
+
+#: src/gwpings.py:641
+#, python-brace-format
+msgid "catalog={cat} eligible={elig}"
+msgstr ""
+
+#: src/gwpings.py:669
+msgid "Results (doc / url / latency_ms / loss%)"
+msgstr ""
+
+#: src/gwpings.py:685
+msgid "Tab focus  Left/Right -/+1  [/] -/+10  Enter/r run  q quit"
+msgstr ""
+
+#: src/gwpings.py:710
+msgid "No eligible targets."
+msgstr ""
+
+#: src/gwpings.py:713
+#, python-brace-format
+msgid "Probing {n} targets..."
+msgstr ""
+
+#: src/gwpings.py:723
+#, python-brace-format
+msgid "Done: {n} results."
+msgstr ""
