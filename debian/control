@@ -12,10 +12,15 @@ Architecture: all
 Depends:
  python3,
  ${misc:Depends}
+Recommends:
+ python3-wxgtk4.0
 Description: Network filtering / connectivity diagnostics (gwpings)
  gwdoctor helps diagnose network filtering and connectivity conditions.
  It ships gwpings, which probes a weighted, sensitivity-tagged site list
- via ICMP ping or HTTP GET (ncurses TUI or scriptable TSV/JSON output).
+ via ICMP ping or HTTP GET.
+ .
+ Front ends: ncurses TUI (-t/--tui, default), wxWidgets GUI (-g/--gui),
+ or scriptable TSV/JSON stdout (-c/--stdout). GUI needs python3-wxgtk4.0.
  .
  Includes a builtin gwf.lst curated from GFWList-style domains, gettext
  translations, bash completion, and a man page.

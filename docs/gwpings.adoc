@@ -22,8 +22,8 @@ sensitivity indexes, then randomly selects weighted targets and probes them
 with ICMP ping (default) or HTTP GET.
 
 By default an ncurses TUI is shown with sliders for political / inappropriative
-filters, minimum weight, task count, and parallel jobs. Use *-c* for
-non-interactive stdout output.
+filters, minimum weight, task count, and parallel jobs. Use *-t* to select the
+TUI explicitly, *-g* for a wxWidgets GUI, or *-c* for non-interactive stdout.
 
 List files are auto-loaded from:
 
@@ -47,7 +47,7 @@ List files are auto-loaded from:
 *-L, --list* _LIST_::
   Add a list file. _LIST_ may be ``[attrs]FILE`` to set file-level defaults.
 
-*-g, --http-get*::
+*-H, --http-get*::
   Use HTTP GET instead of ICMP ping.
 
 *-U, --user-agent* _STRING_::
@@ -63,11 +63,18 @@ List files are auto-loaded from:
   Per-probe timeout in seconds for ICMP/GET (default 5).
   Caps the whole probe (ICMP packet waits are split within this budget).
 
+*-t, --tui*::
+  Use the ncurses TUI (default interactive mode).
+
+*-g, --gui*::
+  Use the wxWidgets GUI (requires python3-wxgtk4.0).
+
 *-c, --stdout*::
-  Suppress TUI; write results to standard output (TSV by default).
+  Write results to standard output (TSV by default). Mutually exclusive with
+  *-t* and *-g*.
 
 *--json*::
-  With *-c*, write JSON instead of TSV. Fields: *url*, *latency*, *loss*.
+  With *-c*, write JSON instead of TSV. Fields: *url*, *latency*, *loss*, *doc*.
 
 *-h, --help*::
   Print a usage summary and exit successfully.
@@ -96,8 +103,9 @@ Builtin list: *gwf.lst* (domains curated from GFWList / ``data/list.txt``).
 == Examples
 
 ----
-gwpings -g -c -n 5
-gwpings -g -l 'http://www.example.com' -l '[-p30]http://www.youtube.com' -L '[-w1000]my.list'
+gwpings -H -c -n 5
+gwpings -g -H -n 10
+gwpings -t -H -l 'http://www.example.com' -L '[-w1000]my.list'
 gwpings -c --json -p 50 -i 40 -j 5 -w 10
 ----
 

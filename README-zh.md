@@ -10,9 +10,10 @@
 默认 ncurses TUI；`-c` 输出 TSV/JSON 便于脚本使用。
 
 ```bash
-gwpings -g -c -n 5
+gwpings -H -c -n 5
+gwpings -g -H -n 10
 gwpings -c --json -p 50 -i 40 -w 10
-gwpings -g -l 'http://www.example.com' -L '[-w1000]my.list'
+gwpings -H -l 'http://www.example.com' -L '[-w1000]my.list'
 LANGUAGE=zh_CN gwpings -h
 ```
 
@@ -25,7 +26,9 @@ LANGUAGE=zh_CN gwpings -h
 | `-n/--num-task` | 20 | 最大探测数 |
 | `-j/--jobs` | 10 | 最大并发 |
 | `-w/--timeout` | 5 | 每次 ICMP/GET 超时（秒） |
-| `-g/--http-get` | 关 | 用 HTTP GET 代替 ICMP |
+| `-H/--http-get` | 关 | 用 HTTP GET 代替 ICMP |
+| `-t/--tui` | 默认 UI | ncurses TUI |
+| `-g/--gui` | 关 | wxWidgets GUI（需 `python3-wxgtk4.0`） |
 | `-c/--stdout` | 关 | 输出 TSV（加 `--json` 则 JSON） |
 
 列表自动加载自 `share/gwdoctor/gwpings/*.lst`、`/etc/gwdoctor/gwpings/*.lst`、

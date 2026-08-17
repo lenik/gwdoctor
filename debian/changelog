@@ -1,9 +1,19 @@
+gwdoctor (0.0.3) unstable; urgency=medium
+
+  * Add UI mode switches: -t/--tui (ncurses), -g/--gui (wxWidgets),
+    -c/--stdout (mutually exclusive). Default interactive mode remains TUI.
+  * Move HTTP GET from -g to -H/--http-get so -g can mean --gui.
+  * Implement a wxWidgets GUI with the same filters/sliders, ICMP/HTTP mode,
+    live probe progress, and cancel support (Recommends: python3-wxgtk4.0).
+
+ -- Lenik <gwdoctor@bodz.net>  Mon, 17 Aug 2026 14:49:00 +0800
+
 gwdoctor (0.0.2) unstable; urgency=medium
 
   * Replace the cat-like gwpings stub with a real network probe tool:
     - Filter targets by political / inappropriative indexes (strict < N).
     - Weighted random sampling with -n/--num-task and -j/--jobs.
-    - ICMP ping by default, or -g/--http-get with configurable -w/--timeout
+    - ICMP ping by default, or HTTP GET with configurable -w/--timeout
       and -U/--user-agent.
     - ncurses TUI by default; -c/--stdout emits TSV, --json emits JSON
       (url, latency, loss, doc).
@@ -12,6 +22,7 @@ gwdoctor (0.0.2) unstable; urgency=medium
   * Ship builtin data/gwpings/gwf.lst (GFW-oriented sites with Chinese docs).
   * Fold i18n into gwpings.py (drop common_lib.py); complete zh_CN/zh_TW
     help and TUI strings; refresh pot/po catalogs.
+  * Fix TUI freeze: shorter default timeout (5s), live progress, cancel.
   * Update Debian metadata for gwdoctor (Architecture: all), man page,
     bash completion, and README / README-zh.
 

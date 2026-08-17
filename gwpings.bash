@@ -19,7 +19,7 @@ _gwpings()
 	esac
 
 	if [[ $cur == -* ]]; then
-		COMPREPLY=($(compgen -W '-p --political-index -i --inappropriative-index -l --line -L --list -g --http-get -U --user-agent -n --num-task -j --jobs -w --timeout -c --stdout --json -h --help --version' -- "$cur"))
+		COMPREPLY=($(compgen -W '-p --political-index -i --inappropriative-index -l --line -L --list -H --http-get -U --user-agent -n --num-task -j --jobs -w --timeout -t --tui -g --gui -c --stdout --json -h --help --version' -- "$cur"))
 		return
 	fi
 

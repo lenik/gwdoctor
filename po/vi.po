@@ -2,95 +2,103 @@ msgid ""
 msgstr ""
 "Project-Id-Version: some_puff1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-17 14:12+0800\n"
+"POT-Creation-Date: 2026-08-17 14:53+0800\n"
 "Language: vi\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/gwpings.py:95
+#: src/gwpings.py:98
 msgid ""
 "Usage: gwpings [OPTION]...\n"
 "Probe network reachability of sites (ICMP or HTTP GET) to assess\n"
 "current connectivity / filtering conditions.\n"
 msgstr ""
 
-#: src/gwpings.py:104
+#: src/gwpings.py:107
 msgid "include targets with political < NUM"
 msgstr ""
 
-#: src/gwpings.py:110
+#: src/gwpings.py:113
 msgid "include targets with inappropriative < NUM"
 msgstr ""
 
-#: src/gwpings.py:114
+#: src/gwpings.py:117
 msgid "add a list line (attrs + URL)\n"
 msgstr ""
 
-#: src/gwpings.py:116
+#: src/gwpings.py:119
 msgid "add a list file; optional leading [attrs]\n"
 msgstr ""
 
-#: src/gwpings.py:118
+#: src/gwpings.py:121
 msgid "use HTTP GET instead of ICMP ping\n"
 msgstr ""
 
-#: src/gwpings.py:120
+#: src/gwpings.py:123
 msgid "HTTP User-Agent (default Windows Edge)\n"
 msgstr ""
 
-#: src/gwpings.py:122
+#: src/gwpings.py:125
 msgid "max targets to probe"
 msgstr ""
 
-#: src/gwpings.py:124
+#: src/gwpings.py:127
 msgid "max parallel probes"
 msgstr ""
 
-#: src/gwpings.py:126
+#: src/gwpings.py:129
 msgid "per-probe timeout seconds"
 msgstr ""
 
-#: src/gwpings.py:128
-msgid "suppress TUI; print results to stdout\n"
+#: src/gwpings.py:131
+msgid "use ncurses TUI (default when interactive)\n"
 msgstr ""
 
-#: src/gwpings.py:130
+#: src/gwpings.py:133
+msgid "use wxWidgets GUI\n"
+msgstr ""
+
+#: src/gwpings.py:135
+msgid "print results to stdout (TSV; see --json)\n"
+msgstr ""
+
+#: src/gwpings.py:137
 msgid "with -c, print JSON instead of TSV\n"
 msgstr ""
 
-#: src/gwpings.py:132
+#: src/gwpings.py:139
 msgid "display this help and exit\n"
 msgstr "hiển thị trợ giúp này và thoát\n"
 
-#: src/gwpings.py:134
+#: src/gwpings.py:141
 msgid "output version information and exit\n"
 msgstr "in thông tin phiên bản và thoát\n"
 
-#: src/gwpings.py:136
+#: src/gwpings.py:143
 #, fuzzy, python-brace-format
 msgid "Report bugs to: <{email}>\n"
 msgstr "Báo lỗi tới: <%s>\n"
 
-#: src/gwpings.py:141
+#: src/gwpings.py:148
 #, fuzzy, python-brace-format
 msgid "Copyright (C) {year} {author}\n"
 msgstr "Bản quyền (C) %d %s\n"
 
-#: src/gwpings.py:142
+#: src/gwpings.py:149
 msgid ""
 "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 msgstr ""
 "Giấy phép AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
-#: src/gwpings.py:143
+#: src/gwpings.py:150
 msgid "This is free software: you are free to change and redistribute it.\n"
 msgstr "Đây là phần mềm tự do: bạn có thể sửa đổi và phân phối lại.\n"
 
-#: src/gwpings.py:144
+#: src/gwpings.py:151
 msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "Dự án này phản đối bóc lột AI và bá quyền AI.\n"
 
-#: src/gwpings.py:147
+#: src/gwpings.py:154
 msgid ""
 "This project rejects mindless MIT-style licensing and politically naive BSD-"
 "style licensing.\n"
@@ -98,37 +106,111 @@ msgstr ""
 "Dự án này bác bỏ kiểu cấp phép MIT máy móc và kiểu cấp phép BSD ngây ngô về "
 "chính trị.\n"
 
-#: src/gwpings.py:151
+#: src/gwpings.py:158
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "KHÔNG CÓ BẤT KỲ BẢO HÀNH nào trong phạm vi luật cho phép.\n"
 
-#: src/gwpings.py:571
+#: src/gwpings.py:606
 msgid "Ready. Press Enter/r to run, q to quit."
 msgstr ""
 
-#: src/gwpings.py:641
+#: src/gwpings.py:672 src/gwpings.py:952
 #, python-brace-format
 msgid "catalog={cat} eligible={elig}"
 msgstr ""
 
-#: src/gwpings.py:669
+#: src/gwpings.py:703
 msgid "Results (doc / url / latency_ms / loss%)"
 msgstr ""
 
-#: src/gwpings.py:685
+#: src/gwpings.py:722
+msgid "Probing... q cancel"
+msgstr ""
+
+#: src/gwpings.py:724
 msgid "Tab focus  Left/Right -/+1  [/] -/+10  Enter/r run  q quit"
 msgstr ""
 
-#: src/gwpings.py:710
+#: src/gwpings.py:750 src/gwpings.py:974
+msgid "Cancelling..."
+msgstr ""
+
+#: src/gwpings.py:772 src/gwpings.py:988
 msgid "No eligible targets."
 msgstr ""
 
-#: src/gwpings.py:713
+#: src/gwpings.py:779 src/gwpings.py:995
 #, python-brace-format
 msgid "Probing {n} targets..."
 msgstr ""
 
-#: src/gwpings.py:723
+#: src/gwpings.py:784 src/gwpings.py:1010
+#, python-brace-format
+msgid "Probing {done}/{total}..."
+msgstr ""
+
+#: src/gwpings.py:821 src/gwpings.py:1038
+#, python-brace-format
+msgid "Cancelled: {n} results."
+msgstr ""
+
+#: src/gwpings.py:823 src/gwpings.py:1040
 #, python-brace-format
 msgid "Done: {n} results."
+msgstr ""
+
+#: src/gwpings.py:852
+msgid "Mode"
+msgstr ""
+
+#: src/gwpings.py:867
+msgid "Political"
+msgstr ""
+
+#: src/gwpings.py:868
+msgid "Inappropriative"
+msgstr ""
+
+#: src/gwpings.py:869
+msgid "Min weight"
+msgstr ""
+
+#: src/gwpings.py:870
+msgid "Num tasks"
+msgstr ""
+
+#: src/gwpings.py:871
+msgid "Jobs"
+msgstr ""
+
+#: src/gwpings.py:888
+msgid "Timeout (s)"
+msgstr ""
+
+#: src/gwpings.py:904
+msgid "Doc"
+msgstr ""
+
+#: src/gwpings.py:905
+msgid "URL"
+msgstr ""
+
+#: src/gwpings.py:906
+msgid "Latency ms"
+msgstr ""
+
+#: src/gwpings.py:907
+msgid "Loss %"
+msgstr ""
+
+#: src/gwpings.py:911
+msgid "Run"
+msgstr ""
+
+#: src/gwpings.py:912
+msgid "Cancel"
+msgstr ""
+
+#: src/gwpings.py:914
+msgid "Quit"
 msgstr ""

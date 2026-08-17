@@ -11,9 +11,10 @@ Probe a weighted, sensitivity-tagged site list with ICMP ping or HTTP GET.
 Default UI is an ncurses TUI; use `-c` for scriptable TSV/JSON output.
 
 ```bash
-gwpings -g -c -n 5
+gwpings -H -c -n 5
+gwpings -g -H -n 10
 gwpings -c --json -p 50 -i 40 -w 10
-gwpings -g -l 'http://www.example.com' -L '[-w1000]my.list'
+gwpings -H -l 'http://www.example.com' -L '[-w1000]my.list'
 LANGUAGE=zh_CN gwpings -h
 ```
 
@@ -26,7 +27,9 @@ Key options:
 | `-n/--num-task` | 20 | max probes |
 | `-j/--jobs` | 10 | max parallel probes |
 | `-w/--timeout` | 5 | seconds per ICMP/GET probe |
-| `-g/--http-get` | off | HTTP GET instead of ICMP |
+| `-H/--http-get` | off | HTTP GET instead of ICMP |
+| `-t/--tui` | default UI | ncurses TUI |
+| `-g/--gui` | off | wxWidgets GUI (`python3-wxgtk4.0`) |
 | `-c/--stdout` | off | TSV to stdout (add `--json` for JSON) |
 
 List files auto-load from `share/gwdoctor/gwpings/*.lst`, `/etc/gwdoctor/gwpings/*.lst`,
